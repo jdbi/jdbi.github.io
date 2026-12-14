@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Jdbi 3 Developer Guide</h1>
 <div class="details">
 <span id="revnumber">version 3.55.1-SNAPSHOT,</span>
-<span id="revdate">12/14/2026 11:25 -0800</span>
+<span id="revdate">12/14/2026 12:04 -0800</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -3572,6 +3572,10 @@ Mixing named and positional arguments is not allowed, as it would become confusi
 <div class="sect2">
 <h3 id="_supported_argument_types"><a class="anchor" href="#_supported_argument_types"></a><a class="link" href="#_supported_argument_types">6.3. Supported Argument Types</a></h3>
 <div class="paragraph">
+<p>Argument types apply to values bound to a statement.
+For types that can be read from a result set, see <a href="#_column_mappers">Column Mappers</a>.</p>
+</div>
+<div class="paragraph">
 <p>Out of the box, Jdbi supports the following types as SQL statement arguments:</p>
 </div>
 <div class="ulist">
@@ -4417,11 +4421,11 @@ This permits optimizations, like registering a "default" mapper for some type, w
 <p>java.net: <code>InetAddress</code>, <code>URL</code>, and <code>URI</code></p>
 </li>
 <li>
-<p>java.sql: <code>Timestamp</code></p>
+<p>java.sql: <code>Date</code>, <code>Time</code>, and <code>Timestamp</code></p>
 </li>
 <li>
 <p>java.time: <code>Instant</code>, <code>LocalDate</code>, <code>LocalDateTime</code>, <code>LocalTime</code>,
-<code>OffsetDateTime</code>, <code>ZonedDateTime</code>, and <code>ZoneId</code></p>
+<code>OffsetDateTime</code>, <code>OffsetTime</code>, <code>ZonedDateTime</code>, <code>ZoneId</code>, and <code>ZoneOffset</code></p>
 </li>
 <li>
 <p>java.util: <code>UUID</code></p>
@@ -4432,6 +4436,30 @@ Some additional setup may be required depending on the type of array element&#82
 <a href="#_sql_arrays">SQL Arrays</a>.</p>
 </li>
 </ul>
+</div>
+<div class="paragraph">
+<p>Use <code>LocalDate</code> to read a SQL <code>DATE</code> column. For example, given a table
+that stores a due date:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">LocalDate dueDate = handle.createQuery(<span class="string"><span class="delimiter">&quot;</span><span class="content">SELECT due_date FROM tasks WHERE id = :id</span><span class="delimiter">&quot;</span></span>)
+    .bind(<span class="string"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>, taskId)
+    .mapTo(LocalDate.class)
+    .one();</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Jdbi versions before 3.52.1 have no built-in column mapper for <code>java.sql.Date</code> or <code>java.sql.Time</code>.
+On those versions, upgrade or register a column mapper:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">jdbi.registerColumnMapper(java.sql.Date.class,
+    (resultSet, column, context) -&gt; resultSet.getDate(column));
+jdbi.registerColumnMapper(java.sql.Time.class,
+    (resultSet, column, context) -&gt; resultSet.getTime(column));</code></pre>
+</div>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -17484,7 +17512,7 @@ The annotation may be used for method return types, or on <a href="./apidocs/org
 <div id="footer">
 <div id="footer-text">
 Version 3.55.1-SNAPSHOT<br>
-Last updated 12/14/2026 11:25 -0800
+Last updated 12/14/2026 12:04 -0800
 </div>
 </div>
 </body>
