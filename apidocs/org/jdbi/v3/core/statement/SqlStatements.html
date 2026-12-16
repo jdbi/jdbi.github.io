@@ -263,13 +263,13 @@ implements <a href="../config/JdbiConfig.html" title="interface in org.jdbi.v3.c
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isAttachAllStatementsForCleanup()" class="member-name-link">isAttachAllStatementsForCleanup</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">If true, all statements created within <a href="../Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.withHandle(HandleCallback)</code></a>, <a href="../Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useHandle(HandleConsumer)</code></a>, <a href="../Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.inTransaction(HandleCallback)</code></a> and <a href="../Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useTransaction(HandleConsumer)</code></a>
-are attached to the <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> object for cleanup.</div>
+<div class="block">If true, all statements created on a <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> are attached to it for cleanup.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isAttachCallbackStatementsForCleanup()" class="member-name-link">isAttachCallbackStatementsForCleanup</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">If true, statements created within <a href="../Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.withHandle(HandleCallback)</code></a>, <a href="../Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useHandle(HandleConsumer)</code></a>, <a href="../Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.inTransaction(HandleCallback)</code></a> and <a href="../Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useTransaction(HandleConsumer)</code></a>
+<div class="block">If true, statements created within <a href="../Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.withHandle(HandleCallback)</code></a>, <a href="../Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useHandle(HandleConsumer)</code></a>, <a href="../Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.inTransaction(HandleCallback)</code></a>, <a href="../Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useTransaction(HandleConsumer)</code></a>,
+<a href="../Jdbi.html#withExtension(java.lang.Class,org.jdbi.v3.core.extension.ExtensionCallback)"><code>Jdbi.withExtension(Class, ExtensionCallback)</code></a>, <a href="../Jdbi.html#useExtension(java.lang.Class,org.jdbi.v3.core.extension.ExtensionConsumer)"><code>Jdbi.useExtension(Class, ExtensionConsumer)</code></a> and the methods of an <a href="../Jdbi.html#onDemand(java.lang.Class)"><code>Jdbi.onDemand(Class)</code></a> extension
 will be attached to the <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> object in the callback for cleanup.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
@@ -283,13 +283,14 @@ will be attached to the <a href="../Handle.html" title="class in org.jdbi.v3.cor
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAttachAllStatementsForCleanup(boolean)" class="member-name-link">setAttachAllStatementsForCleanup</a><wbr>(boolean&nbsp;attachAllStatementsForCleanup)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets whether all statements created will automatically attached to the corresponding <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> object automatically.</div>
+<div class="block">Sets whether all statements created on a <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> are attached to it for cleanup.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAttachCallbackStatementsForCleanup(boolean)" class="member-name-link">setAttachCallbackStatementsForCleanup</a><wbr>(boolean&nbsp;attachCallbackStatementsForCleanup)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets whether statements created within the <a href="../Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.withHandle(HandleCallback)</code></a>, <a href="../Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useHandle(HandleConsumer)</code></a>, <a href="../Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.inTransaction(HandleCallback)</code></a> and <a href="../Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useTransaction(HandleConsumer)</code></a>
-callback methods will automatically attached to the <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> object and therefore cleaned up when the callback ends.</div>
+<div class="block">Sets whether statements created within the <a href="../Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.withHandle(HandleCallback)</code></a>, <a href="../Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useHandle(HandleConsumer)</code></a>, <a href="../Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.inTransaction(HandleCallback)</code></a>, <a href="../Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useTransaction(HandleConsumer)</code></a>,
+<a href="../Jdbi.html#withExtension(java.lang.Class,org.jdbi.v3.core.extension.ExtensionCallback)"><code>Jdbi.withExtension(Class, ExtensionCallback)</code></a> and <a href="../Jdbi.html#useExtension(java.lang.Class,org.jdbi.v3.core.extension.ExtensionConsumer)"><code>Jdbi.useExtension(Class, ExtensionConsumer)</code></a> callback methods, and within the methods of an <a href="../Jdbi.html#onDemand(java.lang.Class)"><code>Jdbi.onDemand(Class)</code></a> extension, are attached to
+the <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> of the callback and cleaned up when that handle closes.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBindListStyle(org.jdbi.v3.core.statement.BindListStyle)" class="member-name-link">setBindListStyle</a><wbr>(<a href="BindListStyle.html" title="enum class in org.jdbi.v3.core.statement">BindListStyle</a>&nbsp;bindListStyle)</code></div>
@@ -705,8 +706,10 @@ Defaults to false: unused bindings are not allowed.</div>
 <h3>isAttachAllStatementsForCleanup</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isAttachAllStatementsForCleanup</span>()</div>
-<div class="block">If true, all statements created within <a href="../Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.withHandle(HandleCallback)</code></a>, <a href="../Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useHandle(HandleConsumer)</code></a>, <a href="../Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.inTransaction(HandleCallback)</code></a> and <a href="../Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useTransaction(HandleConsumer)</code></a>
-are attached to the <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> object for cleanup.</div>
+<div class="block">If true, all statements created on a <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> are attached to it for cleanup. A statement reads this setting from its own configuration.
+If that configuration inherits the value unchanged from the <a href="../Jdbi.html" title="class in org.jdbi.v3.core"><code>Jdbi</code></a> configuration, the statement uses the value of its handle instead, see
+<a href="../Handle.html#isAttachAllStatementsForCleanup()"><code>Handle.isAttachAllStatementsForCleanup()</code></a>. In the handle of a Jdbi callback method, this setting has the value of
+<a href="#isAttachCallbackStatementsForCleanup()"><code>isAttachCallbackStatementsForCleanup()</code></a>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>True if statements are attached to their handle for cleanup</dd>
@@ -722,7 +725,7 @@ are attached to the <a href="../Handle.html" title="class in org.jdbi.v3.core"><
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="../../meta/Beta.html" title="annotation interface in org.jdbi.v3.meta">@Beta</a>
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setAttachAllStatementsForCleanup</span><wbr><span class="parameters">(boolean&nbsp;attachAllStatementsForCleanup)</span></div>
-<div class="block">Sets whether all statements created will automatically attached to the corresponding <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> object automatically.
+<div class="block">Sets whether all statements created on a <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> are attached to it for cleanup.
 This can be useful when mostly short-lived handles are used because closing the handle will now clean up all outstanding resources from
 any statement. The default is false.</div>
 <dl class="notes">
@@ -739,7 +742,8 @@ any statement. The default is false.</div>
 <h3>isAttachCallbackStatementsForCleanup</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isAttachCallbackStatementsForCleanup</span>()</div>
-<div class="block">If true, statements created within <a href="../Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.withHandle(HandleCallback)</code></a>, <a href="../Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useHandle(HandleConsumer)</code></a>, <a href="../Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.inTransaction(HandleCallback)</code></a> and <a href="../Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useTransaction(HandleConsumer)</code></a>
+<div class="block">If true, statements created within <a href="../Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.withHandle(HandleCallback)</code></a>, <a href="../Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useHandle(HandleConsumer)</code></a>, <a href="../Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.inTransaction(HandleCallback)</code></a>, <a href="../Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useTransaction(HandleConsumer)</code></a>,
+<a href="../Jdbi.html#withExtension(java.lang.Class,org.jdbi.v3.core.extension.ExtensionCallback)"><code>Jdbi.withExtension(Class, ExtensionCallback)</code></a>, <a href="../Jdbi.html#useExtension(java.lang.Class,org.jdbi.v3.core.extension.ExtensionConsumer)"><code>Jdbi.useExtension(Class, ExtensionConsumer)</code></a> and the methods of an <a href="../Jdbi.html#onDemand(java.lang.Class)"><code>Jdbi.onDemand(Class)</code></a> extension
 will be attached to the <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> object in the callback for cleanup.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -793,8 +797,9 @@ change the value of this setting.</div>
 <h3>setAttachCallbackStatementsForCleanup</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setAttachCallbackStatementsForCleanup</span><wbr><span class="parameters">(boolean&nbsp;attachCallbackStatementsForCleanup)</span></div>
-<div class="block">Sets whether statements created within the <a href="../Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.withHandle(HandleCallback)</code></a>, <a href="../Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useHandle(HandleConsumer)</code></a>, <a href="../Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.inTransaction(HandleCallback)</code></a> and <a href="../Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useTransaction(HandleConsumer)</code></a>
-callback methods will automatically attached to the <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> object and therefore cleaned up when the callback ends. The default is true.</div>
+<div class="block">Sets whether statements created within the <a href="../Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.withHandle(HandleCallback)</code></a>, <a href="../Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useHandle(HandleConsumer)</code></a>, <a href="../Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)"><code>Jdbi.inTransaction(HandleCallback)</code></a>, <a href="../Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)"><code>Jdbi.useTransaction(HandleConsumer)</code></a>,
+<a href="../Jdbi.html#withExtension(java.lang.Class,org.jdbi.v3.core.extension.ExtensionCallback)"><code>Jdbi.withExtension(Class, ExtensionCallback)</code></a> and <a href="../Jdbi.html#useExtension(java.lang.Class,org.jdbi.v3.core.extension.ExtensionConsumer)"><code>Jdbi.useExtension(Class, ExtensionConsumer)</code></a> callback methods, and within the methods of an <a href="../Jdbi.html#onDemand(java.lang.Class)"><code>Jdbi.onDemand(Class)</code></a> extension, are attached to
+the <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> of the callback and cleaned up when that handle closes. The default is true.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>attachCallbackStatementsForCleanup</code> - If true, statements created within the Jdbi callbacks are attached to the handle</dd>

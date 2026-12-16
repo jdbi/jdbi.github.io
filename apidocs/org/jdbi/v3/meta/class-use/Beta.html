@@ -185,6 +185,11 @@ that customize the execution of a statement.</div>
 <div class="col-last odd-row-color">
 <div class="block">Execute an action the next time this Handle rolls back, unless it is committed first.</div>
 </div>
+<div class="col-first even-row-color"><code>boolean</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Handle.</span><code><a href="../../core/Handle.html#isAttachAllStatementsForCleanup()" class="member-name-link">isAttachAllStatementsForCleanup</a>()</code></div>
+<div class="col-last even-row-color">
+<div class="block">Returns whether statements created on this handle are attached to it for cleanup by default.</div>
+</div>
 </div>
 </section>
 </li>
@@ -507,7 +512,7 @@ returns them.</div>
 <div class="col-first even-row-color"><code>void</code></div>
 <div class="col-second even-row-color"><span class="type-name-label">SqlStatements.</span><code><a href="../../core/statement/SqlStatements.html#setAttachAllStatementsForCleanup(boolean)" class="member-name-link">setAttachAllStatementsForCleanup</a><wbr>(boolean&nbsp;attachAllStatementsForCleanup)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Sets whether all statements created will automatically attached to the corresponding <a href="../../core/Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> object automatically.</div>
+<div class="block">Sets whether all statements created on a <a href="../../core/Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> are attached to it for cleanup.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../../core/statement/SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">SqlStatements.</span><code><a href="../../core/statement/SqlStatements.html#setJfrParamMaxLength(int)" class="member-name-link">setJfrParamMaxLength</a><wbr>(int&nbsp;jfrParamMaxLength)</code></div>

@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Jdbi 3 Developer Guide</h1>
 <div class="details">
 <span id="revnumber">version 3.56.0-SNAPSHOT,</span>
-<span id="revdate">12/16/2026 13:53 -0800</span>
+<span id="revdate">12/16/2026 14:19 -0800</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -3433,8 +3433,9 @@ When in doubt, prefer the <em>try-with-resources</em> construct over attaching a
 </div>
 </div>
 <div class="paragraph">
-<p>As a special case, any method on the Jdbi object that takes a callback (<a href="./apidocs/org/jdbi/v3/core/Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)" target="_blank" rel="noopener">withHandle</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)" target="_blank" rel="noopener">useHandle</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)" target="_blank" rel="noopener">inTransaction</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)" target="_blank" rel="noopener">useTransaction</a>) attaches statements created in the callback by default to the handle passed into the callback.
-These handles are fully managed and will be closed when the callback exits.</p>
+<p>As a special case, any method on the Jdbi object that takes a callback (<a href="./apidocs/org/jdbi/v3/core/Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)" target="_blank" rel="noopener">withHandle</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)" target="_blank" rel="noopener">useHandle</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)" target="_blank" rel="noopener">inTransaction</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)" target="_blank" rel="noopener">useTransaction</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#withExtension(java.lang.Class,org.jdbi.v3.core.extension.ExtensionCallback)" target="_blank" rel="noopener">withExtension</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#useExtension(java.lang.Class,org.jdbi.v3.core.extension.ExtensionConsumer)" target="_blank" rel="noopener">useExtension</a>) attaches statements created in the callback by default to the handle passed into the callback.
+The same applies to each method call on an <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#onDemand(java.lang.Class)" target="_blank" rel="noopener">on-demand</a> extension.
+These handles are fully managed and are closed when the callback exits. A callback that runs inside another callback uses the handle of the outer callback.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -3446,13 +3447,13 @@ These handles are fully managed and will be closed when the callback exits.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>This behavior can be controlled through the <a href="./apidocs/org/jdbi/v3/core/statement/SqlStatements.html#setAttachCallbackStatementsForCleanup(boolean)" target="_blank" rel="noopener">setAttachCallbackStatementsForCleanup()</a> method.
-If a callback executes a huge number of statements, it may be preferable to manage resources manually:</p>
+<p>This behavior can be controlled through the <a href="./apidocs/org/jdbi/v3/core/statement/SqlStatements.html#setAttachCallbackStatementsForCleanup(boolean)" target="_blank" rel="noopener">setAttachCallbackStatementsForCleanup()</a> method on the Jdbi configuration.
+The handle of a callback gets this value as its <code>attachAllStatementsForCleanup</code> setting, so set that setting to change the behavior for one callback:</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="java">jdbi.useHandle(handle -&gt; {
-    handle.getConfig(SqlStatements.class).setAttachCallbackStatementsForCleanup(<span class="predefined-constant">false</span>); <i class="conum" data-value="1"></i><b>(1)</b>
+    handle.getConfig(SqlStatements.class).setAttachAllStatementsForCleanup(<span class="predefined-constant">false</span>); <i class="conum" data-value="1"></i><b>(1)</b>
 
     <span class="keyword">for</span> (<span class="type">int</span> i = <span class="integer">0</span>; i &lt; <span class="integer">100</span>_000; i++) {
         <span class="keyword">try</span> (Update update = handle.createUpdate(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO users (id, name) VALUES (:id, :name)</span><span class="delimiter">&quot;</span></span>)) {
@@ -3480,7 +3481,8 @@ Modifying this value only changes the setting for the current handle; it does no
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-While the <code>attachAllStatementsForCleanup</code> setting affects all statements created <strong>outside</strong> a Jdbi callback (<a href="./apidocs/org/jdbi/v3/core/Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)" target="_blank" rel="noopener">withHandle</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)" target="_blank" rel="noopener">useHandle</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)" target="_blank" rel="noopener">inTransaction</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)" target="_blank" rel="noopener">useTransaction</a>), <strong>inside</strong> these callbacks, the behavior is controlled by the <code>attachCallbackStatementsForCleanup</code> setting.
+While the <code>attachAllStatementsForCleanup</code> setting affects all statements created <strong>outside</strong> a Jdbi callback (<a href="./apidocs/org/jdbi/v3/core/Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)" target="_blank" rel="noopener">withHandle</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)" target="_blank" rel="noopener">useHandle</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)" target="_blank" rel="noopener">inTransaction</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)" target="_blank" rel="noopener">useTransaction</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#withExtension(java.lang.Class,org.jdbi.v3.core.extension.ExtensionCallback)" target="_blank" rel="noopener">withExtension</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#useExtension(java.lang.Class,org.jdbi.v3.core.extension.ExtensionConsumer)" target="_blank" rel="noopener">useExtension</a> and <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#onDemand(java.lang.Class)" target="_blank" rel="noopener">on-demand</a> extension methods), <strong>inside</strong> these callbacks, the behavior is controlled by the <code>attachCallbackStatementsForCleanup</code> setting.
+A value of <code>attachAllStatementsForCleanup</code> that an extension method or a configuration customizer sets, or that the callback sets on its handle, takes precedence.
 The default value for the <code>attachAllStatementsForCleanup</code> is <code>false</code> while the default value for <code>attachCallbackStatementsForCleanup</code> is <code>true</code>.
 </td>
 </tr>
@@ -7344,7 +7346,7 @@ If this setting is <code>true</code>, then statements are attached by default.</
 <td class="tableblock halign-left valign-top"><p class="tableblock">attachCallbackStatementsForCleanup</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">boolean</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock"><code>true</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Similar to <code>attachAllStatementsForCleanup</code> but for statements created in any of the Jdbi callback methods (<a href="./apidocs/org/jdbi/v3/core/Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)" target="_blank" rel="noopener">withHandle</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)" target="_blank" rel="noopener">useHandle</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)" target="_blank" rel="noopener">inTransaction</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)" target="_blank" rel="noopener">useTransaction</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Similar to <code>attachAllStatementsForCleanup</code> but for statements created in any of the Jdbi callback methods (<a href="./apidocs/org/jdbi/v3/core/Jdbi.html#withHandle(org.jdbi.v3.core.HandleCallback)" target="_blank" rel="noopener">withHandle</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#useHandle(org.jdbi.v3.core.HandleConsumer)" target="_blank" rel="noopener">useHandle</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#inTransaction(org.jdbi.v3.core.HandleCallback)" target="_blank" rel="noopener">inTransaction</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#useTransaction(org.jdbi.v3.core.HandleConsumer)" target="_blank" rel="noopener">useTransaction</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#withExtension(java.lang.Class,org.jdbi.v3.core.extension.ExtensionCallback)" target="_blank" rel="noopener">withExtension</a>, <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#useExtension(java.lang.Class,org.jdbi.v3.core.extension.ExtensionConsumer)" target="_blank" rel="noopener">useExtension</a>) and in <a href="./apidocs/org/jdbi/v3/core/Jdbi.html#onDemand(java.lang.Class)" target="_blank" rel="noopener">on-demand</a> extension methods.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">queryTimeout</p></td>
@@ -17536,7 +17538,7 @@ The annotation may be used for method return types, or on <a href="./apidocs/org
 <div id="footer">
 <div id="footer-text">
 Version 3.56.0-SNAPSHOT<br>
-Last updated 12/16/2026 13:53 -0800
+Last updated 12/16/2026 14:19 -0800
 </div>
 </div>
 </body>

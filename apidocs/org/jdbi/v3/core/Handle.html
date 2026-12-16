@@ -58,6 +58,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#getJdbi()" tabindex="0">getJdbi()</a></li>
+<li><a href="#isAttachAllStatementsForCleanup()" tabindex="0">isAttachAllStatementsForCleanup()</a></li>
 <li><a href="#getConfig()" tabindex="0">getConfig()</a></li>
 <li><a href="#getConnection()" tabindex="0">getConnection()</a></li>
 <li><a href="#getStatementBuilder()" tabindex="0">getStatementBuilder()</a></li>
@@ -304,137 +305,142 @@ with bound parameters and maps the result set into Java types.</div>
 <div class="block">Executes <code>callback</code> in a transaction, and returns the result of the callback.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isClean()" class="member-name-link">isClean</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isAttachAllStatementsForCleanup()" class="member-name-link">isAttachAllStatementsForCleanup</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns whether statements created on this handle are attached to it for cleanup by default.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isClean()" class="member-name-link">isClean</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if the Handle currently holds no database resources.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isClosed()" class="member-name-link">isClosed</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isClosed()" class="member-name-link">isClosed</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if the <a href="Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> has been closed.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isInTransaction()" class="member-name-link">isInTransaction</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isInTransaction()" class="member-name-link">isInTransaction</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns whether the handle is in a transaction.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isReadOnly()" class="member-name-link">isReadOnly</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isReadOnly()" class="member-name-link">isReadOnly</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Whether the connection is in read-only mode.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="statement/PreparedBatch.html" title="class in org.jdbi.v3.core.statement">PreparedBatch</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareBatch(java.lang.CharSequence)" class="member-name-link">prepareBatch</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;sql)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Prepare a batch to execute.</div>
-</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="statement/PreparedBatch.html" title="class in org.jdbi.v3.core.statement">PreparedBatch</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareBatch(java.lang.String)" class="member-name-link">prepareBatch</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;sql)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareBatch(java.lang.CharSequence)" class="member-name-link">prepareBatch</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;sql)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Prepare a batch to execute.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="result/ResultBearing.html" title="interface in org.jdbi.v3.core.result">ResultBearing</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#queryMetadata(org.jdbi.v3.core.statement.MetaData.MetaDataResultSetProvider)" class="member-name-link">queryMetadata</a><wbr>(<a href="statement/MetaData.MetaDataResultSetProvider.html" title="interface in org.jdbi.v3.core.statement">MetaData.MetaDataResultSetProvider</a>&nbsp;metadataFunction)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="statement/PreparedBatch.html" title="class in org.jdbi.v3.core.statement">PreparedBatch</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareBatch(java.lang.String)" class="member-name-link">prepareBatch</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;sql)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Prepare a batch to execute.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="result/ResultBearing.html" title="interface in org.jdbi.v3.core.result">ResultBearing</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#queryMetadata(org.jdbi.v3.core.statement.MetaData.MetaDataResultSetProvider)" class="member-name-link">queryMetadata</a><wbr>(<a href="statement/MetaData.MetaDataResultSetProvider.html" title="interface in org.jdbi.v3.core.statement">MetaData.MetaDataResultSetProvider</a>&nbsp;metadataFunction)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Access database metadata that returns a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/ResultSet.html" title="class or interface in java.sql" class="external-link"><code>ResultSet</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#queryMetadata(org.jdbi.v3.core.statement.MetaData.MetaDataValueProvider)" class="member-name-link">queryMetadata</a><wbr>(<a href="statement/MetaData.MetaDataValueProvider.html" title="interface in org.jdbi.v3.core.statement">MetaData.MetaDataValueProvider</a>&lt;T&gt;&nbsp;metadataFunction)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#queryMetadata(org.jdbi.v3.core.statement.MetaData.MetaDataValueProvider)" class="member-name-link">queryMetadata</a><wbr>(<a href="statement/MetaData.MetaDataValueProvider.html" title="interface in org.jdbi.v3.core.statement">MetaData.MetaDataValueProvider</a>&lt;T&gt;&nbsp;metadataFunction)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Access all database metadata that returns simple values.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code><a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code><a href="#release(java.lang.String)" class="member-name-link">release</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;savepointName)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code><a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code><a href="#release(java.lang.String)" class="member-name-link">release</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;savepointName)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6">
 <div class="block"><span class="deprecated-label">Deprecated, for removal: This API element is subject to removal in a future version.</span>
 <div class="deprecation-comment">Use <a href="#releaseSavepoint(java.lang.String)"><code>releaseSavepoint(String)</code></a></div>
 </div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#releaseSavepoint(java.lang.String)" class="member-name-link">releaseSavepoint</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;savepointName)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#releaseSavepoint(java.lang.String)" class="member-name-link">releaseSavepoint</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;savepointName)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Release a previously created savepoint.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeCleanable(org.jdbi.v3.core.statement.Cleanable)" class="member-name-link">removeCleanable</a><wbr>(<a href="statement/Cleanable.html" title="interface in org.jdbi.v3.core.statement">Cleanable</a>&nbsp;cleanable)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeCleanable(org.jdbi.v3.core.statement.Cleanable)" class="member-name-link">removeCleanable</a><wbr>(<a href="statement/Cleanable.html" title="interface in org.jdbi.v3.core.statement">Cleanable</a>&nbsp;cleanable)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Unregister a <code>Cleanable</code> from the Handle.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeHandleListener(org.jdbi.v3.core.HandleListener)" class="member-name-link">removeHandleListener</a><wbr>(<a href="HandleListener.html" title="interface in org.jdbi.v3.core">HandleListener</a>&nbsp;handleListener)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeHandleListener(org.jdbi.v3.core.HandleListener)" class="member-name-link">removeHandleListener</a><wbr>(<a href="HandleListener.html" title="interface in org.jdbi.v3.core">HandleListener</a>&nbsp;handleListener)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Remove a <a href="HandleListener.html" title="interface in org.jdbi.v3.core"><code>HandleListener</code></a> from this handle.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rollback()" class="member-name-link">rollback</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rollback()" class="member-name-link">rollback</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Rollback a transaction.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rollbackToSavepoint(java.lang.String)" class="member-name-link">rollbackToSavepoint</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;savepointName)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rollbackToSavepoint(java.lang.String)" class="member-name-link">rollbackToSavepoint</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;savepointName)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Rollback a transaction to a named savepoint.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#savepoint(java.lang.String)" class="member-name-link">savepoint</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#savepoint(java.lang.String)" class="member-name-link">savepoint</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Create a transaction savepoint with the name provided.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="statement/Query.html" title="class in org.jdbi.v3.core.statement">Query</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#select(java.lang.CharSequence,java.lang.Object...)" class="member-name-link">select</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;sql,
- <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;args)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Convenience method which creates a query with the given positional arguments.</div>
-</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="statement/Query.html" title="class in org.jdbi.v3.core.statement">Query</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#select(java.lang.String,java.lang.Object...)" class="member-name-link">select</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;sql,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#select(java.lang.CharSequence,java.lang.Object...)" class="member-name-link">select</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;sql,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;args)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Convenience method which creates a query with the given positional arguments.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setReadOnly(boolean)" class="member-name-link">setReadOnly</a><wbr>(boolean&nbsp;readOnly)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="statement/Query.html" title="class in org.jdbi.v3.core.statement">Query</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#select(java.lang.String,java.lang.Object...)" class="member-name-link">select</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;sql,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;args)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Set the Handle read-only.</div>
+<div class="block">Convenience method which creates a query with the given positional arguments.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setStatementBuilder(org.jdbi.v3.core.statement.StatementBuilder)" class="member-name-link">setStatementBuilder</a><wbr>(<a href="statement/StatementBuilder.html" title="interface in org.jdbi.v3.core.statement">StatementBuilder</a>&nbsp;builder)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setReadOnly(boolean)" class="member-name-link">setReadOnly</a><wbr>(boolean&nbsp;readOnly)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Set the Handle read-only.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setStatementBuilder(org.jdbi.v3.core.statement.StatementBuilder)" class="member-name-link">setStatementBuilder</a><wbr>(<a href="statement/StatementBuilder.html" title="interface in org.jdbi.v3.core.statement">StatementBuilder</a>&nbsp;builder)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Set the statement builder for this handle.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code><a href="#setTransactionIsolation(int)" class="member-name-link">setTransactionIsolation</a><wbr>(int&nbsp;level)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code><a href="#setTransactionIsolation(int)" class="member-name-link">setTransactionIsolation</a><wbr>(int&nbsp;level)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6">
 <div class="block"><span class="deprecated-label">Deprecated, for removal: This API element is subject to removal in a future version.</span>
 <div class="deprecation-comment">Use <a href="#setTransactionIsolationLevel(org.jdbi.v3.core.transaction.TransactionIsolationLevel)"><code>setTransactionIsolationLevel(TransactionIsolationLevel)</code></a></div>
 </div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code><a href="#setTransactionIsolation(org.jdbi.v3.core.transaction.TransactionIsolationLevel)" class="member-name-link">setTransactionIsolation</a><wbr>(<a href="transaction/TransactionIsolationLevel.html" title="enum class in org.jdbi.v3.core.transaction">TransactionIsolationLevel</a>&nbsp;level)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code><a href="#setTransactionIsolation(org.jdbi.v3.core.transaction.TransactionIsolationLevel)" class="member-name-link">setTransactionIsolation</a><wbr>(<a href="transaction/TransactionIsolationLevel.html" title="enum class in org.jdbi.v3.core.transaction">TransactionIsolationLevel</a>&nbsp;level)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6">
 <div class="block"><span class="deprecated-label">Deprecated, for removal: This API element is subject to removal in a future version.</span>
 <div class="deprecation-comment">Use <a href="#setTransactionIsolationLevel(int)"><code>setTransactionIsolationLevel(int)</code></a></div>
 </div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setTransactionIsolationLevel(int)" class="member-name-link">setTransactionIsolationLevel</a><wbr>(int&nbsp;level)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Set the transaction isolation level on the underlying connection if it is different from the current isolation level.</div>
-</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setTransactionIsolationLevel(org.jdbi.v3.core.transaction.TransactionIsolationLevel)" class="member-name-link">setTransactionIsolationLevel</a><wbr>(<a href="transaction/TransactionIsolationLevel.html" title="enum class in org.jdbi.v3.core.transaction">TransactionIsolationLevel</a>&nbsp;level)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setTransactionIsolationLevel(int)" class="member-name-link">setTransactionIsolationLevel</a><wbr>(int&nbsp;level)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Set the transaction isolation level on the underlying connection if it is different from the current isolation level.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;X extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a>&gt;<br>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#useTransaction(org.jdbi.v3.core.HandleConsumer)" class="member-name-link">useTransaction</a><wbr>(<a href="HandleConsumer.html" title="interface in org.jdbi.v3.core">HandleConsumer</a>&lt;X&gt;&nbsp;consumer)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setTransactionIsolationLevel(org.jdbi.v3.core.transaction.TransactionIsolationLevel)" class="member-name-link">setTransactionIsolationLevel</a><wbr>(<a href="transaction/TransactionIsolationLevel.html" title="enum class in org.jdbi.v3.core.transaction">TransactionIsolationLevel</a>&nbsp;level)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Executes <code>callback</code> in a transaction.</div>
+<div class="block">Set the transaction isolation level on the underlying connection if it is different from the current isolation level.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;X extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a>&gt;<br>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#useTransaction(org.jdbi.v3.core.transaction.TransactionIsolationLevel,org.jdbi.v3.core.HandleConsumer)" class="member-name-link">useTransaction</a><wbr>(<a href="transaction/TransactionIsolationLevel.html" title="enum class in org.jdbi.v3.core.transaction">TransactionIsolationLevel</a>&nbsp;level,
- <a href="HandleConsumer.html" title="interface in org.jdbi.v3.core">HandleConsumer</a>&lt;X&gt;&nbsp;consumer)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#useTransaction(org.jdbi.v3.core.HandleConsumer)" class="member-name-link">useTransaction</a><wbr>(<a href="HandleConsumer.html" title="interface in org.jdbi.v3.core">HandleConsumer</a>&lt;X&gt;&nbsp;consumer)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Executes <code>callback</code> in a transaction.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;X extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a>&gt;<br>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#useTransaction(org.jdbi.v3.core.transaction.TransactionIsolationLevel,org.jdbi.v3.core.HandleConsumer)" class="member-name-link">useTransaction</a><wbr>(<a href="transaction/TransactionIsolationLevel.html" title="enum class in org.jdbi.v3.core.transaction">TransactionIsolationLevel</a>&nbsp;level,
+ <a href="HandleConsumer.html" title="interface in org.jdbi.v3.core">HandleConsumer</a>&lt;X&gt;&nbsp;consumer)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Executes <code>callback</code> in a transaction.</div>
 </div>
 </div>
@@ -466,6 +472,26 @@ with bound parameters and maps the result set into Java types.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The <a href="Jdbi.html" title="class in org.jdbi.v3.core"><code>Jdbi</code></a> object used to create this handle.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isAttachAllStatementsForCleanup()">
+<h3>isAttachAllStatementsForCleanup</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="../meta/Beta.html" title="annotation interface in org.jdbi.v3.meta">@Beta</a>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isAttachAllStatementsForCleanup</span>()</div>
+<div class="block">Returns whether statements created on this handle are attached to it for cleanup by default. The value is
+<a href="statement/SqlStatements.html#isAttachAllStatementsForCleanup()"><code>SqlStatements.isAttachAllStatementsForCleanup()</code></a> in the configuration of the handle itself, not in the configuration
+of an extension method. A statement uses this value if its own configuration inherits the value unchanged from the
+<a href="Jdbi.html" title="class in org.jdbi.v3.core"><code>Jdbi</code></a> configuration, for example in a method of an <a href="Jdbi.html#onDemand(java.lang.Class)"><code>on-demand</code></a> extension. A value that an extension method
+or a configuration customizer sets applies to its statements instead.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>true if statements created on this handle are attached to it for cleanup by default</dd>
+<dt>Since:</dt>
+<dd>3.56.0</dd>
 </dl>
 </div>
 </section>
