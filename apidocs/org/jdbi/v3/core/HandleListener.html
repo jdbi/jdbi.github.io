@@ -59,6 +59,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#handleCreated(org.jdbi.v3.core.Handle)" tabindex="0">handleCreated(Handle)</a></li>
 <li><a href="#handleClosed(org.jdbi.v3.core.Handle)" tabindex="0">handleClosed(Handle)</a></li>
+<li><a href="#statementLeaked(org.jdbi.v3.core.Handle,org.jdbi.v3.core.statement.StatementContext)" tabindex="0">statementLeaked(Handle, StatementContext)</a></li>
 </ol>
 </li>
 </ol>
@@ -101,6 +102,12 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">A handle was created.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#statementLeaked(org.jdbi.v3.core.Handle,org.jdbi.v3.core.statement.StatementContext)" class="member-name-link">statementLeaked</a><wbr>(<a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a>&nbsp;handle,
+ <a href="statement/StatementContext.html" title="class in org.jdbi.v3.core.statement">StatementContext</a>&nbsp;statementContext)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">A statement was still open when its handle closed.</div>
+</div>
 </div>
 </div>
 </div>
@@ -137,6 +144,58 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>handle</code> - The <a href="Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> object.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="statementLeaked(org.jdbi.v3.core.Handle,org.jdbi.v3.core.statement.StatementContext)">
+<h3>statementLeaked</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="../meta/Beta.html" title="annotation interface in org.jdbi.v3.meta">@Beta</a>
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">statementLeaked</span><wbr><span class="parameters">(<a href="Handle.html" title="class in org.jdbi.v3.core">Handle</a>&nbsp;handle,
+ <a href="statement/StatementContext.html" title="class in org.jdbi.v3.core.statement">StatementContext</a>&nbsp;statementContext)</span></div>
+<div class="block">A statement was still open when its handle closed. The handle closes the statement context after this method returns.
+<br>
+Only statements that are attached to the handle for cleanup are reported. A statement is attached when
+<a href="statement/SqlStatements.html#setAttachAllStatementsForCleanup(boolean)"><code>SqlStatements.setAttachAllStatementsForCleanup(boolean)</code></a> or
+<a href="statement/SqlStatements.html#setAttachCallbackStatementsForCleanup(boolean)"><code>SqlStatements.setAttachCallbackStatementsForCleanup(boolean)</code></a> applies to it, or when
+its <code>attachToHandleForCleanup()</code> method is called. SqlObject <code>@SqlQuery</code>, <code>@SqlUpdate</code>, <code>@SqlBatch</code>,
+<code>@SqlCall</code> and <code>@SqlScript</code> methods attach their statements whatever these settings are, so a leak of such a
+statement is always reported. A statement that closed and did not run again since is not reported, also when it was
+attached after it closed. <a href="Handle.html#clean()"><code>Handle.clean()</code></a> closes attached statements without a report.
+<br>
+Every attached statement that the code leaves to the handle is reported, also when the code does this on purpose, for example
+with a lazy result that it does not read to the end. <a href="statement/OutParameters.html" title="class in org.jdbi.v3.core.statement"><code>OutParameters</code></a> from
+<a href="statement/Call.html#invoke()"><code>Call.invoke()</code></a> or from an <code>@SqlCall</code> method keep the statement open until the code
+closes them, so unclosed <code>OutParameters</code> are reported with the statement type <code>Call</code>
+(see <a href="statement/StatementContext.html#describeJdbiStatementType()"><code>StatementContext.describeJdbiStatementType()</code></a>). Closed <code>OutParameters</code> are not reported.
+<br>
+An exception thrown by this method, an <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Error.html" title="class or interface in java.lang" class="external-link"><code>Error</code></a> such as an <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/AssertionError.html" title="class or interface in java.lang" class="external-link"><code>AssertionError</code></a> included, does not stop the handle
+from closing its statements and its connection, and the other listeners are still called.
+After the handle is fully closed, <a href="Handle.html#close()"><code>Handle.close()</code></a> throws a <a href="CloseException.html" title="class in org.jdbi.v3.core"><code>CloseException</code></a> that holds the exception.
+If closing the connection throws, or if the handle has an open transaction and
+<a href="Handles.html#setForceEndTransactions(boolean)"><code>Handles.setForceEndTransactions(boolean)</code></a> is on (the default), <a href="Handle.html#close()"><code>Handle.close()</code></a> throws that <a href="CloseException.html" title="class in org.jdbi.v3.core"><code>CloseException</code></a> or
+<a href="transaction/TransactionException.html" title="class in org.jdbi.v3.core.transaction"><code>TransactionException</code></a> instead and adds the exception from this method to it
+as suppressed. A listener that throws thus fails on each statement that the code did not close, which suits tests of
+code that closes all of its statements.
+<br>
+Jdbi does not record where a statement was created. To find it, record a stack trace in
+<a href="statement/StatementContextListener.html#contextCreated(org.jdbi.v3.core.statement.StatementContext)"><code>StatementContextListener.contextCreated(StatementContext)</code></a>, remove it in
+<a href="statement/StatementContextListener.html#contextCleaned(org.jdbi.v3.core.statement.StatementContext)"><code>StatementContextListener.contextCleaned(StatementContext)</code></a>, and look it up here.
+Without the removal, the recorded stack traces use more memory with each statement.
+<br>
+Do not create statements on the handle in this method. The connection is still open, so such a statement runs,
+but the handle no longer cleans up its statements: a statement that this method does not close stays open after
+the handle closed, and <a href="Handle.html#isClean()"><code>Handle.isClean()</code></a> returns false.
+<br>
+This method can run while another thread closes the same statement.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>handle</code> - The <a href="Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> that is closing.</dd>
+<dd><code>statementContext</code> - The <a href="statement/StatementContext.html" title="class in org.jdbi.v3.core.statement"><code>StatementContext</code></a> of the statement that was not closed.</dd>
+<dt>Since:</dt>
+<dd>3.56.0</dd>
 </dl>
 </div>
 </section>

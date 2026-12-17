@@ -256,7 +256,12 @@ result container.</div>
 <h3>scanResultSet</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type">R</span>&nbsp;<span class="element-name">scanResultSet</span><wbr><span class="parameters">(<a href="ResultSetScanner.html" title="interface in org.jdbi.v3.core.result">ResultSetScanner</a>&lt;R&gt;&nbsp;resultSetScanner)</span></div>
-<div class="block">Invokes the mapper with a result set supplier, and returns the value returned by the mapper.</div>
+<div class="block">Invokes the mapper with a result set supplier, and returns the value returned by the mapper.
+<p>
+This method does not close the statement context, because the returned value can still read the result set.
+The scanner owns the lifetime of the context: a scanner that reads the result set before it returns must close the
+context, as described in <a href="ResultSetScanner.html#scanResultSet(java.util.function.Supplier,org.jdbi.v3.core.statement.StatementContext)"><code>ResultSetScanner.scanResultSet(Supplier, StatementContext)</code></a>. Use
+<a href="#reduceResultSet(U,org.jdbi.v3.core.result.ResultSetAccumulator)"><code>reduceResultSet(Object, ResultSetAccumulator)</code></a> to read all rows and close the context in one call.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="scanResultSet(org.jdbi.v3.core.result.ResultSetScanner)-type-param-R"><code>R</code> - result type returned by the mapper.</span></dd>

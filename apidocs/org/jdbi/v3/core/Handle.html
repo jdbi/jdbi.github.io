@@ -628,7 +628,8 @@ Resources cleaned up by Jdbi include <a href="https://docs.oracle.com/en/java/ja
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Closeable.html#close()" title="class or interface in java.io" class="external-link">close</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Closeable.html" title="class or interface in java.io" class="external-link">Closeable</a></code></dd>
 <dt>Throws:</dt>
-<dd><code><a href="CloseException.html" title="class in org.jdbi.v3.core">CloseException</a></code> - if any resources throw exception while closing</dd>
+<dd><code><a href="CloseException.html" title="class in org.jdbi.v3.core">CloseException</a></code> - if any resources throw exception while closing, or if a
+                             <a href="HandleListener.html#statementLeaked(org.jdbi.v3.core.Handle,org.jdbi.v3.core.statement.StatementContext)"><code>HandleListener.statementLeaked(Handle, StatementContext)</code></a> call throws</dd>
 <dd><code><a href="transaction/TransactionException.html" title="class in org.jdbi.v3.core.transaction">TransactionException</a></code> - if called while the handle has a transaction open. The open transaction will be
                              rolled back.</dd>
 </dl>

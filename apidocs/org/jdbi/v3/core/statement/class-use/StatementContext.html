@@ -64,66 +64,71 @@ loadScripts(document, 'script');</script>
 A template engine implementation using Apache Commons Text
 <code>StringSubstitutor</code>.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.jdbi.v3.core.argument">org.jdbi.v3.core.argument</a></div>
+<div class="col-first odd-row-color"><a href="#org.jdbi.v3.core">org.jdbi.v3.core</a></div>
 <div class="col-last odd-row-color">
+<div class="block">
+The 'core' package hosts the top level interface into jdbi core.</div>
+</div>
+<div class="col-first even-row-color"><a href="#org.jdbi.v3.core.argument">org.jdbi.v3.core.argument</a></div>
+<div class="col-last even-row-color">
 <div class="block">
 The <code>argument</code> classes translate Java types into JDBC parameters.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.jdbi.v3.core.mapper">org.jdbi.v3.core.mapper</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.jdbi.v3.core.mapper">org.jdbi.v3.core.mapper</a></div>
+<div class="col-last odd-row-color">
 <div class="block">
 <code>mapper</code>s take the JDBC ResultSet and produce Java results.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.jdbi.v3.core.mapper.reflect">org.jdbi.v3.core.mapper.reflect</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.jdbi.v3.core.mapper.reflect">org.jdbi.v3.core.mapper.reflect</a></div>
+<div class="col-last even-row-color">
 <div class="block">
 <code>mapper.reflect</code> provides RowMappers that reflectively
 construct result types using techniques like constructor injection
 or JavaBeans setters.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.jdbi.v3.core.result">org.jdbi.v3.core.result</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.jdbi.v3.core.result">org.jdbi.v3.core.result</a></div>
+<div class="col-last odd-row-color">
 <div class="block">
 <code>result</code> provides the streaming interface that reads rows from JDBC
 and drives the <code>mapper</code> and <code>collector</code> processes to
 produce results.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.jdbi.v3.core.statement">org.jdbi.v3.core.statement</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.jdbi.v3.core.statement">org.jdbi.v3.core.statement</a></div>
+<div class="col-last even-row-color">
 <div class="block">
 The <code>statement</code> package provides most of the Fluent API
 to drive statement execution.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.jdbi.v3.freemarker">org.jdbi.v3.freemarker</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.jdbi.v3.freemarker">org.jdbi.v3.freemarker</a></div>
+<div class="col-last odd-row-color">
 <div class="block">
 <code>freemarker</code> provides advanced string template processing.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.jdbi.v3.jodatime2">org.jdbi.v3.jodatime2</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.jdbi.v3.jodatime2">org.jdbi.v3.jodatime2</a></div>
+<div class="col-last even-row-color">
 <div class="block">
 <code>joda-time</code> provides improved date and time types to pre-Java 8 applications.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.jdbi.v3.jpa">org.jdbi.v3.jpa</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.jdbi.v3.jpa">org.jdbi.v3.jpa</a></div>
+<div class="col-last odd-row-color">
 <div class="block">
 The <code>jpa</code> plugin provides minimal support for discovering JPA
 annotations like <code>Column</code>.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.jdbi.v3.oracle12">org.jdbi.v3.oracle12</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.jdbi.v3.oracle12">org.jdbi.v3.oracle12</a></div>
+<div class="col-last even-row-color">
 <div class="block">
 The <code>oracle</code> package provides integration with the Oracle JDBC driver.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.jdbi.v3.postgres">org.jdbi.v3.postgres</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.jdbi.v3.postgres">org.jdbi.v3.postgres</a></div>
+<div class="col-last odd-row-color">
 <div class="block">
 The <code>postgres</code> plugin provides improved support for
 <code>java.time</code>, <code>hstore</code>, <code>uuid</code>, and <code>enum</code>
 types when configured with a recent Postgres database server.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.jdbi.v3.stringtemplate4">org.jdbi.v3.stringtemplate4</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.jdbi.v3.stringtemplate4">org.jdbi.v3.stringtemplate4</a></div>
+<div class="col-last even-row-color">
 <div class="block">
 <code>stringtemplate4</code> provides advanced string template processing
 that <code>Jdbi</code> can drive with the statement's bound parameters
@@ -145,6 +150,23 @@ variable number of parameters or other advanced use cases.</div>
 <div class="col-second even-row-color"><span class="type-name-label">StringSubstitutorTemplateEngine.</span><code><a href="../../../commonstext/StringSubstitutorTemplateEngine.html#render(java.lang.String,org.jdbi.v3.core.statement.StatementContext)" class="member-name-link">render</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;template,
  <a href="../StatementContext.html" title="class in org.jdbi.v3.core.statement">StatementContext</a>&nbsp;ctx)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.jdbi.v3.core">
+<h2>Uses of <a href="../StatementContext.html" title="class in org.jdbi.v3.core.statement">StatementContext</a> in <a href="../../package-summary.html">org.jdbi.v3.core</a></h2>
+<div class="caption"><span>Methods in <a href="../../package-summary.html">org.jdbi.v3.core</a> with parameters of type <a href="../StatementContext.html" title="class in org.jdbi.v3.core.statement">StatementContext</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>default void</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">HandleListener.</span><code><a href="../../HandleListener.html#statementLeaked(org.jdbi.v3.core.Handle,org.jdbi.v3.core.statement.StatementContext)" class="member-name-link">statementLeaked</a><wbr>(<a href="../../Handle.html" title="class in org.jdbi.v3.core">Handle</a>&nbsp;handle,
+ <a href="../StatementContext.html" title="class in org.jdbi.v3.core.statement">StatementContext</a>&nbsp;statementContext)</code></div>
+<div class="col-last even-row-color">
+<div class="block">A statement was still open when its handle closed.</div>
+</div>
 </div>
 </section>
 </li>

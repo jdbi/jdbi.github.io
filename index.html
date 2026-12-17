@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Jdbi 3 Developer Guide</h1>
 <div class="details">
 <span id="revnumber">version 3.56.0-SNAPSHOT,</span>
-<span id="revdate">12/16/2026 14:19 -0800</span>
+<span id="revdate">12/16/2026 18:08 -0800</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -610,6 +610,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <li><a href="#resources-with-streams-iterators">5.3.3. Resources with Streams and Iterators</a></li>
 <li><a href="#_outparameters_return_values_for_stored_procedures">5.3.4. OutParameters return values for stored procedures</a></li>
 <li><a href="#_attaching_statements_to_the_handle_lifecycle">5.3.5. Attaching statements to the handle lifecycle</a></li>
+<li><a href="#_reporting_statements_that_the_handle_cleans_up">5.3.6. Reporting statements that the handle cleans up</a></li>
 </ul>
 </li>
 </ul>
@@ -3487,6 +3488,81 @@ The default value for the <code>attachAllStatementsForCleanup</code> is <code>fa
 </td>
 </tr>
 </table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_reporting_statements_that_the_handle_cleans_up"><a class="anchor" href="#_reporting_statements_that_the_handle_cleans_up"></a><a class="link" href="#_reporting_statements_that_the_handle_cleans_up">5.3.6. Reporting statements that the handle cleans up</a></h4>
+<div class="paragraph">
+<p>Attaching statements cleans up the statements that the code did not close, but it does this silently.
+To find these statements, register a <a href="./apidocs/org/jdbi/v3/core/HandleListener.html" target="_blank" rel="noopener">HandleListener</a> that implements the <a href="./apidocs/org/jdbi/v3/core/HandleListener.html#statementLeaked(org.jdbi.v3.core.Handle,org.jdbi.v3.core.statement.StatementContext)" target="_blank" rel="noopener">statementLeaked</a> method (Beta).
+When a handle closes, it calls this method for each attached statement that is still open, before it closes the statement:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">jdbi.getConfig(Handles.class).addListener(<span class="keyword">new</span> HandleListener() {
+    <span class="annotation">@Override</span>
+    <span class="directive">public</span> <span class="type">void</span> statementLeaked(Handle handle, StatementContext context) {
+        LOG.warn(<span class="string"><span class="delimiter">&quot;</span><span class="content">{} was not closed, extension method: {}</span><span class="delimiter">&quot;</span></span>, context.describeJdbiStatementType(), context.getExtensionMethod());
+    }
+});</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Handle close cleans up and reports attached statements only. If the code does not close a statement that is not attached, its context stays open.
+SqlObject <code>@SqlQuery</code>, <code>@SqlUpdate</code>, <code>@SqlBatch</code>, <code>@SqlCall</code> and <code>@SqlScript</code> methods attach their statements whatever the attach settings are, so a leak of such a statement is always reported.</p>
+</li>
+<li>
+<p>A statement that closed and did not run again since is not reported, also when the code attached it after it closed.</p>
+</li>
+<li>
+<p>Every attached statement that the code leaves to the handle is reported, also when the code does this on purpose, for example with a lazy result that it does not read to the end (such as the <code>findAny</code> example earlier in this section).</p>
+</li>
+<li>
+<p><code>OutParameters</code> from <code>Call#invoke()</code> or from an <code>@SqlCall</code> method keep their statement open until the code closes them, so the handle reports <code>OutParameters</code> that are not closed. The statement type of such a report is <code>Call</code> (<code>StatementContext#describeJdbiStatementType()</code>). Close the <code>OutParameters</code>, for example with try-with-resources, and the handle does not report them.</p>
+</li>
+<li>
+<p>A listener that throws an exception or an <code>Error</code> (for example an <code>AssertionError</code>) does not stop the cleanup, and the other listeners are still called. The handle closes all statements and its connection, then <code>close()</code> throws a <a href="./apidocs/org/jdbi/v3/core/CloseException.html" target="_blank" rel="noopener">CloseException</a>. If closing the connection fails, or if the handle still has an open transaction and the <code>forceEndTransactions</code> setting of <a href="./apidocs/org/jdbi/v3/core/Handles.html" target="_blank" rel="noopener">Handles</a> is on (the default), <code>close()</code> throws that <code>CloseException</code> or <code>TransactionException</code> instead, with the listener exception attached as suppressed. Use a throwing listener in tests of code that closes all of its statements.</p>
+</li>
+<li>
+<p>The raw SQL of a statement can contain literal values. Take care before you log it.</p>
+</li>
+<li>
+<p><code>Handle#clean()</code> closes attached statements without a report.</p>
+</li>
+<li>
+<p>Do not create statements on the handle in the <code>statementLeaked</code> method. The connection is still open, so such a statement runs, but the handle no longer cleans up its statements: a statement that the listener does not close stays open after the handle closed.</p>
+</li>
+<li>
+<p>Jdbi does not record where a statement was created, because this is too expensive to do for every statement. To find it, record a stack trace in <a href="./apidocs/org/jdbi/v3/core/statement/StatementContextListener.html#contextCreated(org.jdbi.v3.core.statement.StatementContext)" target="_blank" rel="noopener">StatementContextListener#contextCreated</a>, remove it in <a href="./apidocs/org/jdbi/v3/core/statement/StatementContextListener.html#contextCleaned(org.jdbi.v3.core.statement.StatementContext)" target="_blank" rel="noopener">StatementContextListener#contextCleaned</a>, and look it up in the <code>statementLeaked</code> method. Without the removal, the map holds every statement that the code ever created:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java"><span class="predefined-type">Map</span>&lt;StatementContext, <span class="predefined-type">Throwable</span>&gt; creators = <span class="keyword">new</span> <span class="predefined-type">ConcurrentHashMap</span>&lt;&gt;();
+jdbi.getConfig(SqlStatements.class).addContextListener(<span class="keyword">new</span> StatementContextListener() {
+    <span class="annotation">@Override</span>
+    <span class="directive">public</span> <span class="type">void</span> contextCreated(StatementContext context) {
+        creators.put(context, <span class="keyword">new</span> <span class="predefined-type">Throwable</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">statement created here</span><span class="delimiter">&quot;</span></span>));
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="directive">public</span> <span class="type">void</span> contextCleaned(StatementContext context) {
+        creators.remove(context);
+    }
+});
+jdbi.getConfig(Handles.class).addListener(<span class="keyword">new</span> HandleListener() {
+    <span class="annotation">@Override</span>
+    <span class="directive">public</span> <span class="type">void</span> statementLeaked(Handle handle, StatementContext context) {
+        LOG.warn(<span class="string"><span class="delimiter">&quot;</span><span class="content">{} was not closed</span><span class="delimiter">&quot;</span></span>, context.describeJdbiStatementType(), creators.get(context));
+    }
+});</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A statement that is not attached and that the code does not close stays in the map, because its context never closes.</p>
+</div>
+</li>
+</ul>
 </div>
 </div>
 </div>
@@ -17538,7 +17614,7 @@ The annotation may be used for method return types, or on <a href="./apidocs/org
 <div id="footer">
 <div id="footer-text">
 Version 3.56.0-SNAPSHOT<br>
-Last updated 12/16/2026 14:19 -0800
+Last updated 12/16/2026 18:08 -0800
 </div>
 </div>
 </body>

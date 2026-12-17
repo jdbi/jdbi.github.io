@@ -265,14 +265,20 @@ Classes here provide integration hooks for working with the Spring framework.</d
 <div class="col-last even-row-color">
 <div class="block">Associate a <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> with the current scope.</div>
 </div>
-<div class="col-first odd-row-color"><code>void</code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">HandleConsumer.</span><code><a href="../HandleConsumer.html#useHandle(org.jdbi.v3.core.Handle)" class="member-name-link">useHandle</a><wbr>(<a href="../Handle.html" title="class in org.jdbi.v3.core">Handle</a>&nbsp;handle)</code></div>
+<div class="col-first odd-row-color"><code>default void</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">HandleListener.</span><code><a href="../HandleListener.html#statementLeaked(org.jdbi.v3.core.Handle,org.jdbi.v3.core.statement.StatementContext)" class="member-name-link">statementLeaked</a><wbr>(<a href="../Handle.html" title="class in org.jdbi.v3.core">Handle</a>&nbsp;handle,
+ <a href="../statement/StatementContext.html" title="class in org.jdbi.v3.core.statement">StatementContext</a>&nbsp;statementContext)</code></div>
 <div class="col-last odd-row-color">
+<div class="block">A statement was still open when its handle closed.</div>
+</div>
+<div class="col-first even-row-color"><code>void</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">HandleConsumer.</span><code><a href="../HandleConsumer.html#useHandle(org.jdbi.v3.core.Handle)" class="member-name-link">useHandle</a><wbr>(<a href="../Handle.html" title="class in org.jdbi.v3.core">Handle</a>&nbsp;handle)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Will be invoked with an open Handle.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="../HandleCallback.html#type-param-T" title="type parameter in HandleCallback">T</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">HandleCallback.</span><code><a href="../HandleCallback.html#withHandle(org.jdbi.v3.core.Handle)" class="member-name-link">withHandle</a><wbr>(<a href="../Handle.html" title="class in org.jdbi.v3.core">Handle</a>&nbsp;handle)</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="../HandleCallback.html#type-param-T" title="type parameter in HandleCallback">T</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">HandleCallback.</span><code><a href="../HandleCallback.html#withHandle(org.jdbi.v3.core.Handle)" class="member-name-link">withHandle</a><wbr>(<a href="../Handle.html" title="class in org.jdbi.v3.core">Handle</a>&nbsp;handle)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Will be invoked with an open Handle.</div>
 </div>
 </div>
