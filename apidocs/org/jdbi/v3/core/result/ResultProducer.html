@@ -127,14 +127,20 @@ loadScripts(document, 'script');</script>
 <code>statementSupplier.get()</code> is invoked.
 <p>
 Implementors that call <code>statementSupplier.get()</code> must ensure that the statement context is closed before
-returning, to ensure that database resources are freed:
+returning, to ensure that database resources are freed.
+If the production of the result fails, they must call <a href="../statement/StatementContext.html#recordFailure(java.lang.Throwable)"><code>StatementContext.recordFailure(Throwable)</code></a> before the
+context closes, because the context cleanables, such as a trace span, read the failure when the context closes:
 
 <pre>
-public R produce(Supplier&lt;PreparedStatement&gt; statementSupplier, StatementContext context) {
-    ...
+public R produce(Supplier&lt;PreparedStatement&gt; statementSupplier, StatementContext ctx) throws SQLException {
     try (StatementContext context = ctx) {
-        PreparedStatement statement = statementSupplier.get()
-        // generate and return result from the statement
+        try {
+            PreparedStatement statement = statementSupplier.get();
+            // generate and return result from the statement
+        } catch (Exception e) {
+            context.recordFailure(e);
+            throw e;
+        }
     }
 }
 </pre>
@@ -144,7 +150,7 @@ Alternatively, implementors may return some intermediate result object (e.g. <a 
 resources falls to whichever object ultimately calls <code>statementSupplier.get()</code>.
 
 <pre>
-public R produce(Supplier&lt;PreparedStatement&gt; statementSupplier, StatementContext context) {
+public R produce(Supplier&lt;PreparedStatement&gt; statementSupplier, StatementContext ctx) {
     ...
     // the implementation of SomeOtherClass.createResponse which may call statementSupplier.get()
     // is now responsible to close the StatementContext.

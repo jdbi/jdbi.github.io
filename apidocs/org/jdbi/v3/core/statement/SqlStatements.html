@@ -225,17 +225,18 @@ implements <a href="../config/JdbiConfig.html" title="interface in org.jdbi.v3.c
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getIncludeBindingsInTelemetry()" class="member-name-link">getIncludeBindingsInTelemetry</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Toggle whether to include potentially sensitive bindins in telemetry data.</div>
+<div class="block">Whether JFR events and OpenTelemetry spans record the values of bound arguments.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getJfrParamMaxLength()" class="member-name-link">getJfrParamMaxLength</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">When recording JFR events, the maximum length of rendered parameters to store in the event record.</div>
+<div class="block">The maximum length of the rendered parameters that JFR events record,
+and of each parameter value that OpenTelemetry spans record.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getJfrSqlMaxLength()" class="member-name-link">getJfrSqlMaxLength</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">When recording JFR events, the maximum length of rendered SQL to store in the event record.</div>
+<div class="block">The maximum length of the rendered SQL that JFR events and OpenTelemetry spans record.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getQueryTimeout()" class="member-name-link">getQueryTimeout</a>()</code></div>
@@ -300,17 +301,18 @@ the <a href="../Handle.html" title="class in org.jdbi.v3.core"><code>Handle</cod
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setIncludeBindingsInTelemetry(boolean)" class="member-name-link">setIncludeBindingsInTelemetry</a><wbr>(boolean&nbsp;includeBindingsInTelemetry)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Toggle whether to include potentially sensitive bindins in telemetry data.</div>
+<div class="block">Set whether JFR events and OpenTelemetry spans record the values of bound arguments.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setJfrParamMaxLength(int)" class="member-name-link">setJfrParamMaxLength</a><wbr>(int&nbsp;jfrParamMaxLength)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">When recording JFR events, the maximum length of rendered parameters to store in the event record.</div>
+<div class="block">The maximum length of the rendered parameters that JFR events record,
+and of each parameter value that OpenTelemetry spans record.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setJfrSqlMaxLength(int)" class="member-name-link">setJfrSqlMaxLength</a><wbr>(int&nbsp;jfrSqlMaxLength)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">When recording JFR events, the maximum length of rendered SQL to store in the event record.</div>
+<div class="block">The maximum length of the rendered SQL that JFR events and OpenTelemetry spans record.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setQueryTimeout(java.lang.Integer)" class="member-name-link">setQueryTimeout</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;seconds)</code></div>
@@ -855,7 +857,7 @@ uses the same form.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="../../meta/Beta.html" title="annotation interface in org.jdbi.v3.meta">@Beta</a>
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></span>&nbsp;<span class="element-name">setJfrSqlMaxLength</span><wbr><span class="parameters">(int&nbsp;jfrSqlMaxLength)</span></div>
-<div class="block">When recording JFR events, the maximum length of rendered SQL to store in the event record.</div>
+<div class="block">The maximum length of the rendered SQL that JFR events and OpenTelemetry spans record.</div>
 </div>
 </section>
 </li>
@@ -865,7 +867,7 @@ uses the same form.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="../../meta/Beta.html" title="annotation interface in org.jdbi.v3.meta">@Beta</a>
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getJfrSqlMaxLength</span>()</div>
-<div class="block">When recording JFR events, the maximum length of rendered SQL to store in the event record.</div>
+<div class="block">The maximum length of the rendered SQL that JFR events and OpenTelemetry spans record.</div>
 </div>
 </section>
 </li>
@@ -875,7 +877,17 @@ uses the same form.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="../../meta/Beta.html" title="annotation interface in org.jdbi.v3.meta">@Beta</a>
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">getIncludeBindingsInTelemetry</span>()</div>
-<div class="block">Toggle whether to include potentially sensitive bindins in telemetry data.</div>
+<div class="block">Whether JFR events and OpenTelemetry spans record the values of bound arguments.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>true if telemetry records bound argument values</dd>
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list-long">
+<li><a href="#setIncludeBindingsInTelemetry(boolean)"><code>setIncludeBindingsInTelemetry(boolean)</code></a></li>
+</ul>
+</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -885,7 +897,8 @@ uses the same form.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="../../meta/Beta.html" title="annotation interface in org.jdbi.v3.meta">@Beta</a>
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></span>&nbsp;<span class="element-name">setJfrParamMaxLength</span><wbr><span class="parameters">(int&nbsp;jfrParamMaxLength)</span></div>
-<div class="block">When recording JFR events, the maximum length of rendered parameters to store in the event record.</div>
+<div class="block">The maximum length of the rendered parameters that JFR events record,
+and of each parameter value that OpenTelemetry spans record.</div>
 </div>
 </section>
 </li>
@@ -895,7 +908,8 @@ uses the same form.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="../../meta/Beta.html" title="annotation interface in org.jdbi.v3.meta">@Beta</a>
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getJfrParamMaxLength</span>()</div>
-<div class="block">When recording JFR events, the maximum length of rendered parameters to store in the event record.</div>
+<div class="block">The maximum length of the rendered parameters that JFR events record,
+and of each parameter value that OpenTelemetry spans record.</div>
 </div>
 </section>
 </li>
@@ -904,7 +918,15 @@ uses the same form.</div>
 <h3>setIncludeBindingsInTelemetry</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></span>&nbsp;<span class="element-name">setIncludeBindingsInTelemetry</span><wbr><span class="parameters">(boolean&nbsp;includeBindingsInTelemetry)</span></div>
-<div class="block">Toggle whether to include potentially sensitive bindins in telemetry data.</div>
+<div class="block">Set whether JFR events and OpenTelemetry spans record the values of bound arguments.
+The default is false, because bound values often contain personal data or secrets,
+and a trace backend usually has more readers and a different retention policy than the database.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>includeBindingsInTelemetry</code> - true to record bound argument values</dd>
+<dt>Returns:</dt>
+<dd>this</dd>
+</dl>
 </div>
 </section>
 </li>

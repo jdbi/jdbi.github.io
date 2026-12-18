@@ -140,13 +140,19 @@ scrolling - the implementation should <a href="https://docs.oracle.com/en/java/j
 Implementors that call <code>resultSetSupplier.get()</code> must ensure that the statement context is closed when the
 <a href="#scanResultSet(java.util.function.Supplier,org.jdbi.v3.core.statement.StatementContext)"><code>scanResultSet(Supplier, StatementContext)</code></a> method exits. Otherwise, database resource may not be freed.
 Closing the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/ResultSet.html" title="class or interface in java.sql" class="external-link"><code>ResultSet</code></a> alone does not close the statement context.
+If the scan fails, they must call <a href="../statement/StatementContext.html#recordFailure(java.lang.Throwable)"><code>StatementContext.recordFailure(Throwable)</code></a> before the context closes,
+because the context cleanables, such as a trace span, read the failure when the context closes.
 
 <pre>
-public T scanResultSet(Supplier&lt;ResultSet&gt; resultSetSupplier, StatementContext ctx) {
-    ...
+public T scanResultSet(Supplier&lt;ResultSet&gt; resultSetSupplier, StatementContext ctx) throws SQLException {
     try (StatementContext context = ctx) {
-        ResultSet resultSet = resultSetSupplier.get();
-        // generate and return result from the result set.
+        try {
+            ResultSet resultSet = resultSetSupplier.get();
+            // generate and return result from the result set.
+        } catch (Exception e) {
+            context.recordFailure(e);
+            throw e;
+        }
     }
 }
 </pre>

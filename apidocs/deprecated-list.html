@@ -208,116 +208,131 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color"></div>
 <div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/json/JsonMapper.html#toJson(java.lang.reflect.Type,java.lang.Object,org.jdbi.v3.core.config.ConfigRegistry)">org.jdbi.v3.json.JsonMapper.toJson<wbr>(Type, Object, ConfigRegistry)</a></div>
 <div class="col-last odd-row-color"></div>
-<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/postgres/InetArgumentFactory.html#prePreparedTypes()">org.jdbi.v3.postgres.InetArgumentFactory.prePreparedTypes()</a></div>
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/opentelemetry/JdbiOpenTelemetryPlugin.html#BINDING">org.jdbi.v3.opentelemetry.JdbiOpenTelemetryPlugin.BINDING</a></div>
 <div class="col-last even-row-color">
+<div class="block">No span sets this attribute any more. The replacement is one <code>db.query.parameter.&lt;key&gt;</code>
+attribute for each parameter of the SQL, which spans have only when
+<a href="org/jdbi/v3/core/statement/SqlStatements.html#setIncludeBindingsInTelemetry(boolean)"><code>SqlStatements.setIncludeBindingsInTelemetry(boolean)</code></a> enables bound values.</div>
+</div>
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/opentelemetry/JdbiOpenTelemetryPlugin.html#NUM_ROWS">org.jdbi.v3.opentelemetry.JdbiOpenTelemetryPlugin.NUM_ROWS</a></div>
+<div class="col-last odd-row-color">
+<div class="block">No span sets this attribute any more. The replacement is <code>db.response.returned_rows</code>,
+which spans have only when <a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html#setIncludeReturnedRows(boolean)"><code>OpenTelemetryConfig.setIncludeReturnedRows(boolean)</code></a> enables it.</div>
+</div>
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/opentelemetry/JdbiOpenTelemetryPlugin.html#SQL">org.jdbi.v3.opentelemetry.JdbiOpenTelemetryPlugin.SQL</a></div>
+<div class="col-last even-row-color">
+<div class="block">No span sets this attribute any more. The replacement is <code>db.query.text</code>.</div>
+</div>
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/postgres/InetArgumentFactory.html#prePreparedTypes()">org.jdbi.v3.postgres.InetArgumentFactory.prePreparedTypes()</a></div>
+<div class="col-last odd-row-color">
 <div class="block">no longer used</div>
 </div>
-<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/spring/JdbiFactoryBean.html#setAutoInstallPlugins(boolean)">org.jdbi.v3.spring.JdbiFactoryBean.setAutoInstallPlugins<wbr>(boolean)</a></div>
-<div class="col-last odd-row-color">
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/spring/JdbiFactoryBean.html#setAutoInstallPlugins(boolean)">org.jdbi.v3.spring.JdbiFactoryBean.setAutoInstallPlugins<wbr>(boolean)</a></div>
+<div class="col-last even-row-color">
 <div class="block">Registering plugins implicitly is less reliable. Please register plugins explicitly.</div>
 </div>
-<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/spring5/package-summary.html">org.jdbi.v3.spring5</a></div>
-<div class="col-last even-row-color">
-<div class="block">Use the <a href="org/jdbi/v3/spring/package-summary.html"><code>org.jdbi.v3.spring</code></a> module with Spring 6.x or newer.</div>
-</div>
-<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/spring5/EnableJdbiRepositories.html" title="annotation interface in org.jdbi.v3.spring5">org.jdbi.v3.spring5.EnableJdbiRepositories</a></div>
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/spring5/package-summary.html">org.jdbi.v3.spring5</a></div>
 <div class="col-last odd-row-color">
 <div class="block">Use the <a href="org/jdbi/v3/spring/package-summary.html"><code>org.jdbi.v3.spring</code></a> module with Spring 6.x or newer.</div>
 </div>
-<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/spring5/JdbiFactoryBean.html" title="class in org.jdbi.v3.spring5">org.jdbi.v3.spring5.JdbiFactoryBean</a></div>
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/spring5/EnableJdbiRepositories.html" title="annotation interface in org.jdbi.v3.spring5">org.jdbi.v3.spring5.EnableJdbiRepositories</a></div>
 <div class="col-last even-row-color">
 <div class="block">Use the <a href="org/jdbi/v3/spring/package-summary.html"><code>org.jdbi.v3.spring</code></a> module with Spring 6.x or newer.</div>
 </div>
-<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/spring5/JdbiRepository.html" title="annotation interface in org.jdbi.v3.spring5">org.jdbi.v3.spring5.JdbiRepository</a></div>
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/spring5/JdbiFactoryBean.html" title="class in org.jdbi.v3.spring5">org.jdbi.v3.spring5.JdbiFactoryBean</a></div>
 <div class="col-last odd-row-color">
 <div class="block">Use the <a href="org/jdbi/v3/spring/package-summary.html"><code>org.jdbi.v3.spring</code></a> module with Spring 6.x or newer.</div>
 </div>
-<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/spring5/JdbiRepositoryFactoryBean.html" title="class in org.jdbi.v3.spring5">org.jdbi.v3.spring5.JdbiRepositoryFactoryBean</a></div>
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/spring5/JdbiRepository.html" title="annotation interface in org.jdbi.v3.spring5">org.jdbi.v3.spring5.JdbiRepository</a></div>
 <div class="col-last even-row-color">
 <div class="block">Use the <a href="org/jdbi/v3/spring/package-summary.html"><code>org.jdbi.v3.spring</code></a> module with Spring 6.x or newer.</div>
 </div>
-<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/spring5/JdbiRepositoryRegistrar.html" title="class in org.jdbi.v3.spring5">org.jdbi.v3.spring5.JdbiRepositoryRegistrar</a></div>
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/spring5/JdbiRepositoryFactoryBean.html" title="class in org.jdbi.v3.spring5">org.jdbi.v3.spring5.JdbiRepositoryFactoryBean</a></div>
 <div class="col-last odd-row-color">
 <div class="block">Use the <a href="org/jdbi/v3/spring/package-summary.html"><code>org.jdbi.v3.spring</code></a> module with Spring 6.x or newer.</div>
 </div>
-<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/spring5/JdbiUtil.html" title="class in org.jdbi.v3.spring5">org.jdbi.v3.spring5.JdbiUtil</a></div>
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/spring5/JdbiRepositoryRegistrar.html" title="class in org.jdbi.v3.spring5">org.jdbi.v3.spring5.JdbiRepositoryRegistrar</a></div>
 <div class="col-last even-row-color">
 <div class="block">Use the <a href="org/jdbi/v3/spring/package-summary.html"><code>org.jdbi.v3.spring</code></a> module with Spring 6.x or newer.</div>
 </div>
-<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/spring5/SpringConnectionFactory.html" title="class in org.jdbi.v3.spring5">org.jdbi.v3.spring5.SpringConnectionFactory</a></div>
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/spring5/JdbiUtil.html" title="class in org.jdbi.v3.spring5">org.jdbi.v3.spring5.JdbiUtil</a></div>
 <div class="col-last odd-row-color">
 <div class="block">Use the <a href="org/jdbi/v3/spring/package-summary.html"><code>org.jdbi.v3.spring</code></a> module with Spring 6.x or newer.</div>
 </div>
-<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/sqlobject/config/Configurer.html" title="interface in org.jdbi.v3.sqlobject.config">org.jdbi.v3.sqlobject.config.Configurer</a></div>
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/spring5/SpringConnectionFactory.html" title="class in org.jdbi.v3.spring5">org.jdbi.v3.spring5.SpringConnectionFactory</a></div>
 <div class="col-last even-row-color">
+<div class="block">Use the <a href="org/jdbi/v3/spring/package-summary.html"><code>org.jdbi.v3.spring</code></a> module with Spring 6.x or newer.</div>
+</div>
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/sqlobject/config/Configurer.html" title="interface in org.jdbi.v3.sqlobject.config">org.jdbi.v3.sqlobject.config.Configurer</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Use <a href="org/jdbi/v3/core/extension/ExtensionConfigurer.html" title="interface in org.jdbi.v3.core.extension"><code>ExtensionConfigurer</code></a> directly.</div>
 </div>
-<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/sqlobject/config/ConfiguringAnnotation.html" title="annotation interface in org.jdbi.v3.sqlobject.config">org.jdbi.v3.sqlobject.config.ConfiguringAnnotation</a></div>
-<div class="col-last odd-row-color">
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/sqlobject/config/ConfiguringAnnotation.html" title="annotation interface in org.jdbi.v3.sqlobject.config">org.jdbi.v3.sqlobject.config.ConfiguringAnnotation</a></div>
+<div class="col-last even-row-color">
 <div class="block">Use <a href="org/jdbi/v3/core/extension/annotation/UseExtensionConfigurer.html" title="annotation interface in org.jdbi.v3.core.extension.annotation"><code>UseExtensionConfigurer</code></a>.</div>
 </div>
-<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/sqlobject/customizer/BindList.EmptyHandling.html#define(org.jdbi.v3.core.statement.SqlStatement,java.lang.String)">org.jdbi.v3.sqlobject.customizer.BindList.EmptyHandling.define<wbr>(SqlStatement, String)</a></div>
-<div class="col-last even-row-color">
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/sqlobject/customizer/BindList.EmptyHandling.html#define(org.jdbi.v3.core.statement.SqlStatement,java.lang.String)">org.jdbi.v3.sqlobject.customizer.BindList.EmptyHandling.define<wbr>(SqlStatement, String)</a></div>
+<div class="col-last odd-row-color">
 <div class="block">legacy internal API</div>
 </div>
-<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/sqlobject/customizer/BindList.EmptyHandling.html#NULL">org.jdbi.v3.sqlobject.customizer.BindList.EmptyHandling.NULL</a></div>
-<div class="col-last odd-row-color">
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/sqlobject/customizer/BindList.EmptyHandling.html#NULL">org.jdbi.v3.sqlobject.customizer.BindList.EmptyHandling.NULL</a></div>
+<div class="col-last even-row-color">
 <div class="block">vaguely named in light of new additions, use <a href="org/jdbi/v3/sqlobject/customizer/BindList.EmptyHandling.html#NULL_STRING"><code>BindList.EmptyHandling.NULL_STRING</code></a> instead</div>
 </div>
-<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/sqlobject/DecoratorOrder.html" title="annotation interface in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.DecoratorOrder</a></div>
-<div class="col-last even-row-color">
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/sqlobject/DecoratorOrder.html" title="annotation interface in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.DecoratorOrder</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Use <a href="org/jdbi/v3/core/extension/annotation/UseExtensionHandlerCustomizer.html" title="annotation interface in org.jdbi.v3.core.extension.annotation"><code>UseExtensionHandlerCustomizer</code></a> to mark annotations and
 <a href="org/jdbi/v3/core/extension/annotation/ExtensionHandlerCustomizationOrder.html" title="annotation interface in org.jdbi.v3.core.extension.annotation"><code>ExtensionHandlerCustomizationOrder</code></a> instead.</div>
 </div>
-<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/sqlobject/Handler.html" title="interface in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.Handler</a></div>
-<div class="col-last odd-row-color">
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/sqlobject/Handler.html" title="interface in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.Handler</a></div>
+<div class="col-last even-row-color">
 <div class="block">Use <a href="org/jdbi/v3/core/extension/ExtensionHandler.html" title="interface in org.jdbi.v3.core.extension"><code>ExtensionHandler</code></a> directly.</div>
 </div>
-<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/sqlobject/HandlerDecorator.html" title="interface in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.HandlerDecorator</a></div>
-<div class="col-last even-row-color">
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/sqlobject/HandlerDecorator.html" title="interface in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.HandlerDecorator</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Use <a href="org/jdbi/v3/core/extension/ExtensionHandlerCustomizer.html" title="interface in org.jdbi.v3.core.extension"><code>ExtensionHandlerCustomizer</code></a> directly.</div>
 </div>
-<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/sqlobject/HandlerDecorators.html" title="class in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.HandlerDecorators</a></div>
-<div class="col-last odd-row-color">
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/sqlobject/HandlerDecorators.html" title="class in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.HandlerDecorators</a></div>
+<div class="col-last even-row-color">
 <div class="block">Use <a href="org/jdbi/v3/core/extension/ExtensionHandlerCustomizer.html" title="interface in org.jdbi.v3.core.extension"><code>ExtensionHandlerCustomizer</code></a> instances which are returned directly
 from the <a href="org/jdbi/v3/core/extension/ExtensionFactory.html#getExtensionHandlerCustomizers(org.jdbi.v3.core.config.ConfigRegistry)"><code>ExtensionFactory.getExtensionHandlerCustomizers(ConfigRegistry)</code></a>.</div>
 </div>
-<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/sqlobject/HandlerFactory.html" title="interface in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.HandlerFactory</a></div>
-<div class="col-last even-row-color">
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/sqlobject/HandlerFactory.html" title="interface in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.HandlerFactory</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Use <a href="org/jdbi/v3/core/extension/ExtensionHandlerFactory.html" title="interface in org.jdbi.v3.core.extension"><code>ExtensionHandlerFactory</code></a> instances directly.</div>
 </div>
-<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/sqlobject/Handlers.html" title="class in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.Handlers</a></div>
-<div class="col-last odd-row-color">
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/sqlobject/Handlers.html" title="class in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.Handlers</a></div>
+<div class="col-last even-row-color">
 <div class="block">Use <a href="org/jdbi/v3/core/extension/ExtensionHandlerFactory.html" title="interface in org.jdbi.v3.core.extension"><code>ExtensionHandlerFactory</code></a> instances that are returned
 from the <a href="org/jdbi/v3/core/extension/ExtensionFactory.html#getExtensionHandlerFactories(org.jdbi.v3.core.config.ConfigRegistry)"><code>ExtensionFactory.getExtensionHandlerFactories(ConfigRegistry)</code></a> method.</div>
 </div>
-<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/sqlobject/SqlMethodDecoratingAnnotation.html" title="annotation interface in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.SqlMethodDecoratingAnnotation</a></div>
-<div class="col-last even-row-color">
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/sqlobject/SqlMethodDecoratingAnnotation.html" title="annotation interface in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.SqlMethodDecoratingAnnotation</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Use <a href="org/jdbi/v3/core/extension/annotation/UseExtensionHandlerCustomizer.html" title="annotation interface in org.jdbi.v3.core.extension.annotation"><code>UseExtensionHandlerCustomizer</code></a> instead
 and implement <a href="org/jdbi/v3/core/extension/ExtensionHandlerCustomizer.html" title="interface in org.jdbi.v3.core.extension"><code>ExtensionHandlerCustomizer</code></a> for the value.</div>
 </div>
-<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/sqlobject/SqlOperation.html" title="annotation interface in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.SqlOperation</a></div>
-<div class="col-last odd-row-color">
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/sqlobject/SqlOperation.html" title="annotation interface in org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject.SqlOperation</a></div>
+<div class="col-last even-row-color">
 <div class="block">Use <a href="org/jdbi/v3/core/extension/annotation/UseExtensionHandler.html" title="annotation interface in org.jdbi.v3.core.extension.annotation"><code>UseExtensionHandler</code></a> and <a href="org/jdbi/v3/sqlobject/SqlObjectFactory.html#EXTENSION_ID"><code>SqlObjectFactory.EXTENSION_ID</code></a> as the id marker.</div>
 </div>
-<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/testing/JdbiRule.html#migrateWithFlyway()">org.jdbi.v3.testing.JdbiRule.migrateWithFlyway()</a></div>
-<div class="col-last even-row-color">
-<div class="block">use <a href="org/jdbi/v3/testing/JdbiRule.html#withMigration(org.jdbi.v3.testing.Migration)"><code>JdbiRule.withMigration(Migration)</code></a></div>
-</div>
-<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/testing/JdbiRule.html#migrateWithFlyway(java.lang.String...)">org.jdbi.v3.testing.JdbiRule.migrateWithFlyway<wbr>(String...)</a></div>
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/testing/JdbiRule.html#migrateWithFlyway()">org.jdbi.v3.testing.JdbiRule.migrateWithFlyway()</a></div>
 <div class="col-last odd-row-color">
 <div class="block">use <a href="org/jdbi/v3/testing/JdbiRule.html#withMigration(org.jdbi.v3.testing.Migration)"><code>JdbiRule.withMigration(Migration)</code></a></div>
 </div>
-<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/testing/JdbiRule.html#withPlugins()">org.jdbi.v3.testing.JdbiRule.withPlugins()</a></div>
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/testing/JdbiRule.html#migrateWithFlyway(java.lang.String...)">org.jdbi.v3.testing.JdbiRule.migrateWithFlyway<wbr>(String...)</a></div>
 <div class="col-last even-row-color">
-<div class="block">Registering plugins implicitly is less reliable. Please register plugins explicitly.</div>
+<div class="block">use <a href="org/jdbi/v3/testing/JdbiRule.html#withMigration(org.jdbi.v3.testing.Migration)"><code>JdbiRule.withMigration(Migration)</code></a></div>
 </div>
-<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/testing/junit5/JdbiExtension.html#installPlugins()">org.jdbi.v3.testing.junit5.JdbiExtension.installPlugins()</a></div>
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/testing/JdbiRule.html#withPlugins()">org.jdbi.v3.testing.JdbiRule.withPlugins()</a></div>
 <div class="col-last odd-row-color">
 <div class="block">Registering plugins implicitly is less reliable. Please register plugins explicitly.</div>
 </div>
-<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/testing/junit5/JdbiFlywayMigration.html#cleanAfter()">org.jdbi.v3.testing.junit5.JdbiFlywayMigration.cleanAfter()</a></div>
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/testing/junit5/JdbiExtension.html#installPlugins()">org.jdbi.v3.testing.junit5.JdbiExtension.installPlugins()</a></div>
 <div class="col-last even-row-color">
+<div class="block">Registering plugins implicitly is less reliable. Please register plugins explicitly.</div>
+</div>
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/testing/junit5/JdbiFlywayMigration.html#cleanAfter()">org.jdbi.v3.testing.junit5.JdbiFlywayMigration.cleanAfter()</a></div>
+<div class="col-last odd-row-color">
 <div class="block">The default changed to <tt>true</tt> so this call actually does nothing.</div>
 </div>
 </div>
@@ -506,6 +521,21 @@ and implement <a href="org/jdbi/v3/core/extension/ExtensionHandlerCustomizer.htm
 <div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/core/statement/TimingCollector.html#NOP_TIMING_COLLECTOR">org.jdbi.v3.core.statement.TimingCollector.NOP_TIMING_COLLECTOR</a></div>
 <div class="col-last even-row-color">
 <div class="block">Use <a href="org/jdbi/v3/core/statement/SqlLogger.html#NOP_SQL_LOGGER"><code>SqlLogger.NOP_SQL_LOGGER</code></a> instead.</div>
+</div>
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/opentelemetry/JdbiOpenTelemetryPlugin.html#BINDING">org.jdbi.v3.opentelemetry.JdbiOpenTelemetryPlugin.BINDING</a></div>
+<div class="col-last odd-row-color">
+<div class="block">No span sets this attribute any more. The replacement is one <code>db.query.parameter.&lt;key&gt;</code>
+attribute for each parameter of the SQL, which spans have only when
+<a href="org/jdbi/v3/core/statement/SqlStatements.html#setIncludeBindingsInTelemetry(boolean)"><code>SqlStatements.setIncludeBindingsInTelemetry(boolean)</code></a> enables bound values.</div>
+</div>
+<div class="col-summary-item-name even-row-color"><a href="org/jdbi/v3/opentelemetry/JdbiOpenTelemetryPlugin.html#NUM_ROWS">org.jdbi.v3.opentelemetry.JdbiOpenTelemetryPlugin.NUM_ROWS</a></div>
+<div class="col-last even-row-color">
+<div class="block">No span sets this attribute any more. The replacement is <code>db.response.returned_rows</code>,
+which spans have only when <a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html#setIncludeReturnedRows(boolean)"><code>OpenTelemetryConfig.setIncludeReturnedRows(boolean)</code></a> enables it.</div>
+</div>
+<div class="col-summary-item-name odd-row-color"><a href="org/jdbi/v3/opentelemetry/JdbiOpenTelemetryPlugin.html#SQL">org.jdbi.v3.opentelemetry.JdbiOpenTelemetryPlugin.SQL</a></div>
+<div class="col-last odd-row-color">
+<div class="block">No span sets this attribute any more. The replacement is <code>db.query.text</code>.</div>
 </div>
 </div>
 </div>

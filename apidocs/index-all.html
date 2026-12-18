@@ -1001,7 +1001,13 @@ PreparedStatement#setObject(int, Object, int)</div>
 <div class="block">Represents the arguments bound to a particular statement.</div>
 </dd>
 <dt><a href="org/jdbi/v3/opentelemetry/JdbiOpenTelemetryPlugin.html#BINDING" class="member-name-link">BINDING</a> - Static variable in class org.jdbi.v3.opentelemetry.<a href="org/jdbi/v3/opentelemetry/JdbiOpenTelemetryPlugin.html" title="class in org.jdbi.v3.opentelemetry">JdbiOpenTelemetryPlugin</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="deprecation-block"><span class="deprecated-label">Deprecated, for removal: This API element is subject to removal in a future version.</span>
+<div class="deprecation-comment">No span sets this attribute any more. The replacement is one <code>db.query.parameter.&lt;key&gt;</code>
+attribute for each parameter of the SQL, which spans have only when
+<a href="org/jdbi/v3/core/statement/SqlStatements.html#setIncludeBindingsInTelemetry(boolean)"><code>SqlStatements.setIncludeBindingsInTelemetry(boolean)</code></a> enables bound values.</div>
+</div>
+</dd>
 <dt><a href="org/jdbi/v3/jpa/BindJpa.html" class="type-name-link" title="annotation interface in org.jdbi.v3.jpa">BindJpa</a> - Annotation Interface in <a href="org/jdbi/v3/jpa/package-summary.html">org.jdbi.v3.jpa</a></dt>
 <dd>
 <div class="block">Bind a class based on the subset of <code>JPA</code> annotations we understand.</div>
@@ -1961,6 +1967,8 @@ the Connection</div>
 <dd>&nbsp;</dd>
 <dt><a href="org/jdbi/v3/moshi/MoshiConfig.html#createCopy()" class="member-name-link">createCopy()</a> - Method in class org.jdbi.v3.moshi.<a href="org/jdbi/v3/moshi/MoshiConfig.html" title="class in org.jdbi.v3.moshi">MoshiConfig</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html#createCopy()" class="member-name-link">createCopy()</a> - Method in class org.jdbi.v3.opentelemetry.<a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html" title="class in org.jdbi.v3.opentelemetry">OpenTelemetryConfig</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/jdbi/v3/postgres/PostgresTypes.html#createCopy()" class="member-name-link">createCopy()</a> - Method in class org.jdbi.v3.postgres.<a href="org/jdbi/v3/postgres/PostgresTypes.html" title="class in org.jdbi.v3.postgres">PostgresTypes</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/jdbi/v3/sqlobject/customizer/TimestampedConfig.html#createCopy()" class="member-name-link">createCopy()</a> - Method in class org.jdbi.v3.sqlobject.customizer.<a href="org/jdbi/v3/sqlobject/customizer/TimestampedConfig.html" title="class in org.jdbi.v3.sqlobject.customizer">TimestampedConfig</a></dt>
@@ -2284,6 +2292,10 @@ elements of the annotated array or <a href="https://docs.oracle.com/en/java/java
 <dt><a href="org/jdbi/v3/core/statement/Binding.html#describe(int)" class="member-name-link">describe(int)</a> - Method in class org.jdbi.v3.core.statement.<a href="org/jdbi/v3/core/statement/Binding.html" title="class in org.jdbi.v3.core.statement">Binding</a></dt>
 <dd>
 <div class="block">Generate toString but with a maximum length.</div>
+</dd>
+<dt><a href="org/jdbi/v3/core/statement/Binding.html#describeArguments(int)" class="member-name-link">describeArguments(int)</a> - Method in class org.jdbi.v3.core.statement.<a href="org/jdbi/v3/core/statement/Binding.html" title="class in org.jdbi.v3.core.statement">Binding</a></dt>
+<dd>
+<div class="block">Describe the argument of each parameter in the parsed SQL of the statement as a string, for telemetry.</div>
 </dd>
 <dt><a href="org/jdbi/v3/core/statement/StatementContext.html#describeJdbiStatementType()" class="member-name-link">describeJdbiStatementType()</a> - Method in class org.jdbi.v3.core.statement.<a href="org/jdbi/v3/core/statement/StatementContext.html" title="class in org.jdbi.v3.core.statement">StatementContext</a></dt>
 <dd>
@@ -3415,6 +3427,10 @@ when parameter is not explicitly annotated.</div>
 <dd>
 <div class="block">Returns a set of <a href="org/jdbi/v3/core/extension/ExtensionFactory.FactoryFlag.html" title="enum class in org.jdbi.v3.core.extension"><code>ExtensionFactory.FactoryFlag</code></a>s that describe the extension factory.</div>
 </dd>
+<dt><a href="org/jdbi/v3/core/statement/StatementContext.html#getFailure()" class="member-name-link">getFailure()</a> - Method in class org.jdbi.v3.core.statement.<a href="org/jdbi/v3/core/statement/StatementContext.html" title="class in org.jdbi.v3.core.statement">StatementContext</a></dt>
+<dd>
+<div class="block">Returns the first exception or error that failed this statement: in its execution, or in the reading or mapping of its results.</div>
+</dd>
 <dt><a href="org/jdbi/v3/core/statement/OutParameters.html#getFloat(int)" class="member-name-link">getFloat(int)</a> - Method in class org.jdbi.v3.core.statement.<a href="org/jdbi/v3/core/statement/OutParameters.html" title="class in org.jdbi.v3.core.statement">OutParameters</a></dt>
 <dd>
 <div class="block">Retrieves an out parameter as a Float object.</div>
@@ -3492,7 +3508,15 @@ or a new one otherwise.</div>
 </dd>
 <dt><a href="org/jdbi/v3/core/statement/SqlStatements.html#getIncludeBindingsInTelemetry()" class="member-name-link">getIncludeBindingsInTelemetry()</a> - Method in class org.jdbi.v3.core.statement.<a href="org/jdbi/v3/core/statement/SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></dt>
 <dd>
-<div class="block">Toggle whether to include potentially sensitive bindins in telemetry data.</div>
+<div class="block">Whether JFR events and OpenTelemetry spans record the values of bound arguments.</div>
+</dd>
+<dt><a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html#getIncludeQueryText()" class="member-name-link">getIncludeQueryText()</a> - Method in class org.jdbi.v3.opentelemetry.<a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html" title="class in org.jdbi.v3.opentelemetry">OpenTelemetryConfig</a></dt>
+<dd>
+<div class="block">Whether spans record <code>db.query.text</code>.</div>
+</dd>
+<dt><a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html#getIncludeReturnedRows()" class="member-name-link">getIncludeReturnedRows()</a> - Method in class org.jdbi.v3.opentelemetry.<a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html" title="class in org.jdbi.v3.opentelemetry">OpenTelemetryConfig</a></dt>
+<dd>
+<div class="block">Whether spans record <code>db.response.returned_rows</code>.</div>
 </dd>
 <dt><a href="org/jdbi/v3/core/array/SqlArrayTypes.html#getInferenceInterceptors()" class="member-name-link">getInferenceInterceptors()</a> - Method in class org.jdbi.v3.core.array.<a href="org/jdbi/v3/core/array/SqlArrayTypes.html" title="class in org.jdbi.v3.core.array">SqlArrayTypes</a></dt>
 <dd>
@@ -3544,11 +3568,12 @@ or a new one otherwise.</div>
 </dd>
 <dt><a href="org/jdbi/v3/core/statement/SqlStatements.html#getJfrParamMaxLength()" class="member-name-link">getJfrParamMaxLength()</a> - Method in class org.jdbi.v3.core.statement.<a href="org/jdbi/v3/core/statement/SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></dt>
 <dd>
-<div class="block">When recording JFR events, the maximum length of rendered parameters to store in the event record.</div>
+<div class="block">The maximum length of the rendered parameters that JFR events record,
+and of each parameter value that OpenTelemetry spans record.</div>
 </dd>
 <dt><a href="org/jdbi/v3/core/statement/SqlStatements.html#getJfrSqlMaxLength()" class="member-name-link">getJfrSqlMaxLength()</a> - Method in class org.jdbi.v3.core.statement.<a href="org/jdbi/v3/core/statement/SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></dt>
 <dd>
-<div class="block">When recording JFR events, the maximum length of rendered SQL to store in the event record.</div>
+<div class="block">The maximum length of the rendered SQL that JFR events and OpenTelemetry spans record.</div>
 </dd>
 <dt><a href="org/jdbi/v3/json/JsonConfig.html#getJsonMapper()" class="member-name-link">getJsonMapper()</a> - Method in class org.jdbi.v3.json.<a href="org/jdbi/v3/json/JsonConfig.html" title="class in org.jdbi.v3.json">JsonConfig</a></dt>
 <dd>&nbsp;</dd>
@@ -5393,7 +5418,12 @@ registered mapper factory for.</div>
 <dt><a href="org/jdbi/v3/core/argument/NullArgument.html#%3Cinit%3E(java.lang.Integer)" class="member-name-link">NullArgument(Integer)</a> - Constructor for class org.jdbi.v3.core.argument.<a href="org/jdbi/v3/core/argument/NullArgument.html" title="class in org.jdbi.v3.core.argument">NullArgument</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/jdbi/v3/opentelemetry/JdbiOpenTelemetryPlugin.html#NUM_ROWS" class="member-name-link">NUM_ROWS</a> - Static variable in class org.jdbi.v3.opentelemetry.<a href="org/jdbi/v3/opentelemetry/JdbiOpenTelemetryPlugin.html" title="class in org.jdbi.v3.opentelemetry">JdbiOpenTelemetryPlugin</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="deprecation-block"><span class="deprecated-label">Deprecated, for removal: This API element is subject to removal in a future version.</span>
+<div class="deprecation-comment">No span sets this attribute any more. The replacement is <code>db.response.returned_rows</code>,
+which spans have only when <a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html#setIncludeReturnedRows(boolean)"><code>OpenTelemetryConfig.setIncludeReturnedRows(boolean)</code></a> enables it.</div>
+</div>
+</dd>
 <dt><a href="org/jdbi/v3/core/qualifier/NVarchar.html" class="type-name-link" title="annotation interface in org.jdbi.v3.core.qualifier">NVarchar</a> - Annotation Interface in <a href="org/jdbi/v3/core/qualifier/package-summary.html">org.jdbi.v3.core.qualifier</a></dt>
 <dd>
 <div class="block">Argument qualifier annotation, indicating that the annotated String element should be bound as an
@@ -5634,6 +5664,12 @@ a single <a href="org/jdbi/v3/core/qualifier/QualifiedType.html" title="class in
 <dd>
 <div class="block">Open a new <a href="org/jdbi/v3/core/Handle.html" title="class in org.jdbi.v3.core"><code>Handle</code></a> to the used data source.</div>
 </dd>
+<dt><a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html" class="type-name-link" title="class in org.jdbi.v3.opentelemetry">OpenTelemetryConfig</a> - Class in <a href="org/jdbi/v3/opentelemetry/package-summary.html">org.jdbi.v3.opentelemetry</a></dt>
+<dd>
+<div class="block">Configuration for the spans of the <a href="org/jdbi/v3/opentelemetry/JdbiOpenTelemetryPlugin.html" title="class in org.jdbi.v3.opentelemetry"><code>JdbiOpenTelemetryPlugin</code></a>.</div>
+</dd>
+<dt><a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html#%3Cinit%3E()" class="member-name-link">OpenTelemetryConfig()</a> - Constructor for class org.jdbi.v3.opentelemetry.<a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html" title="class in org.jdbi.v3.opentelemetry">OpenTelemetryConfig</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/jdbi/v3/core/collector/OptionalCollectors.html" class="type-name-link" title="class in org.jdbi.v3.core.collector">OptionalCollectors</a> - Class in <a href="org/jdbi/v3/core/collector/package-summary.html">org.jdbi.v3.core.collector</a></dt>
 <dd>
 <div class="block">Factory methods for <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Collector.html" title="class or interface in java.util.stream" class="external-link"><code>collectors</code></a> of optional types.</div>
@@ -6278,6 +6314,10 @@ that binds the value to a prepared statement.</div>
 <dt><a href="org/jdbi/v3/sqlobject/transaction/Transaction.html#readOnly()" class="member-name-link">readOnly()</a> - Element in annotation interface org.jdbi.v3.sqlobject.transaction.<a href="org/jdbi/v3/sqlobject/transaction/Transaction.html" title="annotation interface in org.jdbi.v3.sqlobject.transaction">Transaction</a></dt>
 <dd>
 <div class="block">Set the connection readOnly property before the transaction starts, and restore it before it returns.</div>
+</dd>
+<dt><a href="org/jdbi/v3/core/statement/StatementContext.html#recordFailure(java.lang.Throwable)" class="member-name-link">recordFailure(Throwable)</a> - Method in class org.jdbi.v3.core.statement.<a href="org/jdbi/v3/core/statement/StatementContext.html" title="class in org.jdbi.v3.core.statement">StatementContext</a></dt>
+<dd>
+<div class="block">Records an exception that failed this statement, if no exception was recorded before.</div>
 </dd>
 <dt><a href="org/jdbi/v3/core/result/ResultIterable.html#reduce(U,java.util.function.BiFunction)" class="member-name-link">reduce(U, BiFunction)</a> - Method in interface org.jdbi.v3.core.result.<a href="org/jdbi/v3/core/result/ResultIterable.html" title="interface in org.jdbi.v3.core.result">ResultIterable</a></dt>
 <dd>
@@ -7134,7 +7174,15 @@ the <a href="org/jdbi/v3/core/Jdbi.html" title="class in org.jdbi.v3.core"><code
 </dd>
 <dt><a href="org/jdbi/v3/core/statement/SqlStatements.html#setIncludeBindingsInTelemetry(boolean)" class="member-name-link">setIncludeBindingsInTelemetry(boolean)</a> - Method in class org.jdbi.v3.core.statement.<a href="org/jdbi/v3/core/statement/SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></dt>
 <dd>
-<div class="block">Toggle whether to include potentially sensitive bindins in telemetry data.</div>
+<div class="block">Set whether JFR events and OpenTelemetry spans record the values of bound arguments.</div>
+</dd>
+<dt><a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html#setIncludeQueryText(boolean)" class="member-name-link">setIncludeQueryText(boolean)</a> - Method in class org.jdbi.v3.opentelemetry.<a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html" title="class in org.jdbi.v3.opentelemetry">OpenTelemetryConfig</a></dt>
+<dd>
+<div class="block">Set whether spans record <code>db.query.text</code>, the rendered SQL.</div>
+</dd>
+<dt><a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html#setIncludeReturnedRows(boolean)" class="member-name-link">setIncludeReturnedRows(boolean)</a> - Method in class org.jdbi.v3.opentelemetry.<a href="org/jdbi/v3/opentelemetry/OpenTelemetryConfig.html" title="class in org.jdbi.v3.opentelemetry">OpenTelemetryConfig</a></dt>
+<dd>
+<div class="block">Set whether spans record <code>db.response.returned_rows</code>.</div>
 </dd>
 <dt><a href="org/jdbi/v3/spring/JdbiRepositoryFactoryBean.html#setJdbiQualifier(java.lang.String)" class="member-name-link">setJdbiQualifier(String)</a> - Method in class org.jdbi.v3.spring.<a href="org/jdbi/v3/spring/JdbiRepositoryFactoryBean.html" title="class in org.jdbi.v3.spring">JdbiRepositoryFactoryBean</a></dt>
 <dd>
@@ -7147,11 +7195,12 @@ the <a href="org/jdbi/v3/core/Jdbi.html" title="class in org.jdbi.v3.core"><code
 </dd>
 <dt><a href="org/jdbi/v3/core/statement/SqlStatements.html#setJfrParamMaxLength(int)" class="member-name-link">setJfrParamMaxLength(int)</a> - Method in class org.jdbi.v3.core.statement.<a href="org/jdbi/v3/core/statement/SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></dt>
 <dd>
-<div class="block">When recording JFR events, the maximum length of rendered parameters to store in the event record.</div>
+<div class="block">The maximum length of the rendered parameters that JFR events record,
+and of each parameter value that OpenTelemetry spans record.</div>
 </dd>
 <dt><a href="org/jdbi/v3/core/statement/SqlStatements.html#setJfrSqlMaxLength(int)" class="member-name-link">setJfrSqlMaxLength(int)</a> - Method in class org.jdbi.v3.core.statement.<a href="org/jdbi/v3/core/statement/SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></dt>
 <dd>
-<div class="block">When recording JFR events, the maximum length of rendered SQL to store in the event record.</div>
+<div class="block">The maximum length of the rendered SQL that JFR events and OpenTelemetry spans record.</div>
 </dd>
 <dt><a href="org/jdbi/v3/json/JsonConfig.html#setJsonMapper(org.jdbi.v3.json.JsonMapper)" class="member-name-link">setJsonMapper(JsonMapper)</a> - Method in class org.jdbi.v3.json.<a href="org/jdbi/v3/json/JsonConfig.html" title="class in org.jdbi.v3.json">JsonConfig</a></dt>
 <dd>&nbsp;</dd>
@@ -7542,7 +7591,11 @@ Jdbi usage.</div>
   spread out over multiple lines of code.</div>
 </dd>
 <dt><a href="org/jdbi/v3/opentelemetry/JdbiOpenTelemetryPlugin.html#SQL" class="member-name-link">SQL</a> - Static variable in class org.jdbi.v3.opentelemetry.<a href="org/jdbi/v3/opentelemetry/JdbiOpenTelemetryPlugin.html" title="class in org.jdbi.v3.opentelemetry">JdbiOpenTelemetryPlugin</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="deprecation-block"><span class="deprecated-label">Deprecated, for removal: This API element is subject to removal in a future version.</span>
+<div class="deprecation-comment">No span sets this attribute any more. The replacement is <code>db.query.text</code>.</div>
+</div>
+</dd>
 <dt><a href="org/jdbi/v3/core/array/SqlArrayArgumentStrategy.html#SQL_ARRAY" class="member-name-link">SQL_ARRAY</a> - Enum constant in enum class org.jdbi.v3.core.array.<a href="org/jdbi/v3/core/array/SqlArrayArgumentStrategy.html" title="enum class in org.jdbi.v3.core.array">SqlArrayArgumentStrategy</a></dt>
 <dd>
 <div class="block">Bind using <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/Connection.html#createArrayOf(java.lang.String,java.lang.Object%5B%5D)" title="class or interface in java.sql" class="external-link"><code>Connection.createArrayOf(String, Object[])</code></a> and

@@ -121,17 +121,18 @@ to drive statement execution.</div>
 <div class="col-first odd-row-color"><code><a href="../SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">SqlStatements.</span><code><a href="../SqlStatements.html#setIncludeBindingsInTelemetry(boolean)" class="member-name-link">setIncludeBindingsInTelemetry</a><wbr>(boolean&nbsp;includeBindingsInTelemetry)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Toggle whether to include potentially sensitive bindins in telemetry data.</div>
+<div class="block">Set whether JFR events and OpenTelemetry spans record the values of bound arguments.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></code></div>
 <div class="col-second even-row-color"><span class="type-name-label">SqlStatements.</span><code><a href="../SqlStatements.html#setJfrParamMaxLength(int)" class="member-name-link">setJfrParamMaxLength</a><wbr>(int&nbsp;jfrParamMaxLength)</code></div>
 <div class="col-last even-row-color">
-<div class="block">When recording JFR events, the maximum length of rendered parameters to store in the event record.</div>
+<div class="block">The maximum length of the rendered parameters that JFR events record,
+and of each parameter value that OpenTelemetry spans record.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">SqlStatements.</span><code><a href="../SqlStatements.html#setJfrSqlMaxLength(int)" class="member-name-link">setJfrSqlMaxLength</a><wbr>(int&nbsp;jfrSqlMaxLength)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">When recording JFR events, the maximum length of rendered SQL to store in the event record.</div>
+<div class="block">The maximum length of the rendered SQL that JFR events and OpenTelemetry spans record.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></code></div>
 <div class="col-second even-row-color"><span class="type-name-label">SqlStatements.</span><code><a href="../SqlStatements.html#setQueryTimeout(java.lang.Integer)" class="member-name-link">setQueryTimeout</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;seconds)</code></div>

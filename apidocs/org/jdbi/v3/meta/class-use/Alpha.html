@@ -117,19 +117,24 @@ produce results.</div>
 The <code>statement</code> package provides most of the Fluent API
 to drive statement execution.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject</a></div>
+<div class="col-first even-row-color"><a href="#org.jdbi.v3.opentelemetry">org.jdbi.v3.opentelemetry</a></div>
 <div class="col-last even-row-color">
+<div class="block">
+OpenTelemetry integration for Jdbi.</div>
+</div>
+<div class="col-first odd-row-color"><a href="#org.jdbi.v3.sqlobject">org.jdbi.v3.sqlobject</a></div>
+<div class="col-last odd-row-color">
 <div class="block">SQL Objects</div>
 </div>
-<div class="col-first odd-row-color"><a href="#org.jdbi.v3.sqlobject.statement">org.jdbi.v3.sqlobject.statement</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#org.jdbi.v3.sqlobject.statement">org.jdbi.v3.sqlobject.statement</a></div>
+<div class="col-last even-row-color">
 <div class="block">
 The <code>sqlobject.statement</code> annotations declare the type of statement
 that a SqlObject method should create, such as a <code>@SqlQuery</code> to return rows or a
 <code>@SqlUpdate</code> to modify rows and return the modification count.</div>
 </div>
-<div class="col-first even-row-color"><a href="#org.jdbi.v3.testing.junit5.tc">org.jdbi.v3.testing.junit5.tc</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#org.jdbi.v3.testing.junit5.tc">org.jdbi.v3.testing.junit5.tc</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Jdbi test support for <a href="https://testcontainers.org/">Testcontainer based JDBC containers</a>.</div>
 </div>
 </div>
@@ -548,10 +553,20 @@ is created.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="../../core/statement/BindListStyle.html" title="enum class in org.jdbi.v3.core.statement">BindListStyle</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">SqlStatements.</span><code><a href="../../core/statement/SqlStatements.html#getBindListStyle()" class="member-name-link">getBindListStyle</a>()</code></div>
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Binding.</span><code><a href="../../core/statement/Binding.html#describeArguments(int)" class="member-name-link">describeArguments</a><wbr>(int&nbsp;maxLength)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Describe the argument of each parameter in the parsed SQL of the statement as a string, for telemetry.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../../core/statement/BindListStyle.html" title="enum class in org.jdbi.v3.core.statement">BindListStyle</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">SqlStatements.</span><code><a href="../../core/statement/SqlStatements.html#getBindListStyle()" class="member-name-link">getBindListStyle</a>()</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Returns how <a href="../../core/statement/SqlStatement.html#bindList(java.lang.String,java.lang.Object...)"><code>SqlStatement.bindList(String, Object...)</code></a> renders the bound parameter names.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">StatementContext.</span><code><a href="../../core/statement/StatementContext.html#getFailure()" class="member-name-link">getFailure</a>()</code></div>
+<div class="col-last even-row-color">
+<div class="block">Returns the first exception or error that failed this statement: in its execution, or in the reading or mapping of its results.</div>
 </div>
 <div class="col-first odd-row-color"><code>long</code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">StatementContext.</span><code><a href="../../core/statement/StatementContext.html#getMappedRows()" class="member-name-link">getMappedRows</a>()</code></div>
@@ -563,20 +578,41 @@ is created.</div>
 <div class="col-last even-row-color">
 <div class="block">Instrument the telemetry trace id.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="../../core/statement/SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">SqlStatements.</span><code><a href="../../core/statement/SqlStatements.html#setBindListStyle(org.jdbi.v3.core.statement.BindListStyle)" class="member-name-link">setBindListStyle</a><wbr>(<a href="../../core/statement/BindListStyle.html" title="enum class in org.jdbi.v3.core.statement">BindListStyle</a>&nbsp;bindListStyle)</code></div>
+<div class="col-first odd-row-color"><code>void</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">StatementContext.</span><code><a href="../../core/statement/StatementContext.html#recordFailure(java.lang.Throwable)" class="member-name-link">recordFailure</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;failure)</code></div>
 <div class="col-last odd-row-color">
+<div class="block">Records an exception that failed this statement, if no exception was recorded before.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../../core/statement/SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">SqlStatements.</span><code><a href="../../core/statement/SqlStatements.html#setBindListStyle(org.jdbi.v3.core.statement.BindListStyle)" class="member-name-link">setBindListStyle</a><wbr>(<a href="../../core/statement/BindListStyle.html" title="enum class in org.jdbi.v3.core.statement">BindListStyle</a>&nbsp;bindListStyle)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Sets how <a href="../../core/statement/SqlStatement.html#bindList(java.lang.String,java.lang.Object...)"><code>SqlStatement.bindList(String, Object...)</code></a> renders the bound parameter names into the defined attribute.</div>
 </div>
-<div class="col-first even-row-color"><code>void</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">StatementContext.</span><code><a href="../../core/statement/StatementContext.html#setMappedRows(long)" class="member-name-link">setMappedRows</a><wbr>(long&nbsp;mappedRows)</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>void</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">StatementContext.</span><code><a href="../../core/statement/StatementContext.html#setMappedRows(long)" class="member-name-link">setMappedRows</a><wbr>(long&nbsp;mappedRows)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Instrument the number of mapped rows.</div>
 </div>
-<div class="col-first odd-row-color"><code>void</code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">StatementContext.</span><code><a href="../../core/statement/StatementContext.html#setTraceId(java.lang.String)" class="member-name-link">setTraceId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;traceId)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>void</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">StatementContext.</span><code><a href="../../core/statement/StatementContext.html#setTraceId(java.lang.String)" class="member-name-link">setTraceId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;traceId)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Instrument the telemetry trace id.</div>
+</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="org.jdbi.v3.opentelemetry">
+<h2>Uses of <a href="../Alpha.html" title="annotation interface in org.jdbi.v3.meta">Alpha</a> in <a href="../../opentelemetry/package-summary.html">org.jdbi.v3.opentelemetry</a></h2>
+<div class="caption"><span>Classes in <a href="../../opentelemetry/package-summary.html">org.jdbi.v3.opentelemetry</a> with annotations of type <a href="../Alpha.html" title="annotation interface in org.jdbi.v3.meta">Alpha</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>final class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../opentelemetry/OpenTelemetryConfig.html" class="type-name-link" title="class in org.jdbi.v3.opentelemetry">OpenTelemetryConfig</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Configuration for the spans of the <a href="../../opentelemetry/JdbiOpenTelemetryPlugin.html" title="class in org.jdbi.v3.opentelemetry"><code>JdbiOpenTelemetryPlugin</code></a>.</div>
 </div>
 </div>
 </section>
