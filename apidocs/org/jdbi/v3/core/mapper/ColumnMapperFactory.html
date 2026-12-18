@@ -108,7 +108,7 @@ loadScripts(document, 'script');</script>
  <a href="ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper">ColumnMapper</a>&lt;?&gt;&nbsp;mapper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
 <div class="block">Create a ColumnMapperFactory from a given <a href="ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> that
-matches a single Type exactly.</div>
+matches a single Type.</div>
 </div>
 </div>
 </div>
@@ -154,10 +154,11 @@ matches a single Type exactly.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="ColumnMapperFactory.html" title="interface in org.jdbi.v3.core.mapper">ColumnMapperFactory</a></span>&nbsp;<span class="element-name">of</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Type.html" title="class or interface in java.lang.reflect" class="external-link">Type</a>&nbsp;type,
  <a href="ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper">ColumnMapper</a>&lt;?&gt;&nbsp;mapper)</span></div>
 <div class="block">Create a ColumnMapperFactory from a given <a href="ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> that
-matches a single Type exactly.</div>
+matches a single Type. A wildcard <code>? extends B</code>, where no type other than <code>B</code> extends <code>B</code>,
+matches <code>B</code>, so <code>List&lt;? extends String&gt;</code> matches <code>List&lt;String&gt;</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>type</code> - the type to match with equals.</dd>
+<dd><code>type</code> - the type to match.</dd>
 <dd><code>mapper</code> - the mapper to return</dd>
 <dt>Returns:</dt>
 <dd>the factory</dd>

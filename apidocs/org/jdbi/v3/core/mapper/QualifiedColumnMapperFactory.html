@@ -115,7 +115,7 @@ otherwise.</div>
  <a href="ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper">ColumnMapper</a>&lt;T&gt;&nbsp;mapper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">
 <div class="block">Create a QualifiedColumnMapperFactory from a given <a href="ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> that matches
-a single <a href="../qualifier/QualifiedType.html" title="class in org.jdbi.v3.core.qualifier"><code>QualifiedType</code></a> exactly.</div>
+a single <a href="../qualifier/QualifiedType.html" title="class in org.jdbi.v3.core.qualifier"><code>QualifiedType</code></a>.</div>
 </div>
 </div>
 </div>
@@ -177,7 +177,8 @@ factory only matches qualified types with zero qualifiers.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="QualifiedColumnMapperFactory.html" title="interface in org.jdbi.v3.core.mapper">QualifiedColumnMapperFactory</a></span>&nbsp;<span class="element-name">of</span><wbr><span class="parameters">(<a href="../qualifier/QualifiedType.html" title="class in org.jdbi.v3.core.qualifier">QualifiedType</a>&lt;T&gt;&nbsp;type,
  <a href="ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper">ColumnMapper</a>&lt;T&gt;&nbsp;mapper)</span></div>
 <div class="block">Create a QualifiedColumnMapperFactory from a given <a href="ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> that matches
-a single <a href="../qualifier/QualifiedType.html" title="class in org.jdbi.v3.core.qualifier"><code>QualifiedType</code></a> exactly.</div>
+a single <a href="../qualifier/QualifiedType.html" title="class in org.jdbi.v3.core.qualifier"><code>QualifiedType</code></a>. A wildcard <code>? extends B</code>, where no type other than <code>B</code> extends <code>B</code>,
+matches <code>B</code>, so <code>List&lt;? extends String&gt;</code> matches <code>List&lt;String&gt;</code>.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="of(org.jdbi.v3.core.qualifier.QualifiedType,org.jdbi.v3.core.mapper.ColumnMapper)-type-param-T"><code>T</code> - the mapped type</span></dd>

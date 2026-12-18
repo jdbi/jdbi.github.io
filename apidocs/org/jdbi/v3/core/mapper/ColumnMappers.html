@@ -305,7 +305,7 @@ Column mappers may be reused by <a href="RowMapper.html" title="interface in org
 <dt>Type Parameters:</dt>
 <dd><span id="register(org.jdbi.v3.core.generic.GenericType,org.jdbi.v3.core.mapper.ColumnMapper)-type-param-T"><code>T</code> - the type</span></dd>
 <dt>Parameters:</dt>
-<dd><code>type</code> - the generic type to match with equals.</dd>
+<dd><code>type</code> - the generic type to match, as described in <a href="ColumnMapperFactory.html#of(java.lang.reflect.Type,org.jdbi.v3.core.mapper.ColumnMapper)"><code>ColumnMapperFactory.of(Type, ColumnMapper)</code></a>.</dd>
 <dd><code>mapper</code> - the column mapper</dd>
 <dt>Returns:</dt>
 <dd>this</dd>
@@ -323,7 +323,7 @@ Column mappers may be reused by <a href="RowMapper.html" title="interface in org
 Column mappers may be reused by <a href="RowMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>RowMapper</code></a> to map individual columns.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>type</code> - the type to match with equals.</dd>
+<dd><code>type</code> - the type to match, as described in <a href="ColumnMapperFactory.html#of(java.lang.reflect.Type,org.jdbi.v3.core.mapper.ColumnMapper)"><code>ColumnMapperFactory.of(Type, ColumnMapper)</code></a>.</dd>
 <dd><code>mapper</code> - the column mapper</dd>
 <dt>Returns:</dt>
 <dd>this</dd>
@@ -341,7 +341,7 @@ Column mappers may be reused by <a href="RowMapper.html" title="interface in org
 Column mappers may be reused by <a href="RowMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>RowMapper</code></a> to map individual columns.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>type</code> - the type to match with equals.</dd>
+<dd><code>type</code> - the type to match, as described in <a href="QualifiedColumnMapperFactory.html#of(org.jdbi.v3.core.qualifier.QualifiedType,org.jdbi.v3.core.mapper.ColumnMapper)"><code>QualifiedColumnMapperFactory.of(QualifiedType, ColumnMapper)</code></a>.</dd>
 <dd><code>mapper</code> - the column mapper</dd>
 <dt>Returns:</dt>
 <dd>this</dd>
