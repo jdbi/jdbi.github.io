@@ -61,6 +61,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#toJson(java.lang.reflect.Type,java.lang.Object,org.jdbi.v3.core.config.ConfigRegistry)" tabindex="0">toJson(Type, Object, ConfigRegistry)</a></li>
 <li><a href="#fromJson(java.lang.reflect.Type,java.lang.String,org.jdbi.v3.core.config.ConfigRegistry)" tabindex="0">fromJson(Type, String, ConfigRegistry)</a></li>
 <li><a href="#forType(java.lang.reflect.Type,org.jdbi.v3.core.config.ConfigRegistry)" tabindex="0">forType(Type, ConfigRegistry)</a></li>
+<li><a href="#forType(org.jdbi.v3.core.qualifier.QualifiedType,org.jdbi.v3.core.config.ConfigRegistry)" tabindex="0">forType(QualifiedType, ConfigRegistry)</a></li>
 </ol>
 </li>
 </ol>
@@ -114,18 +115,24 @@ jdbi3-jackson2 and jdbi3-gson2 are readily available for this.</div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#forType(java.lang.reflect.Type,org.jdbi.v3.core.config.ConfigRegistry)" class="member-name-link">forType</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Type.html" title="class or interface in java.lang.reflect" class="external-link">Type</a>&nbsp;type,
  <a href="../core/config/ConfigRegistry.html" title="class in org.jdbi.v3.core.config">ConfigRegistry</a>&nbsp;config)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5 method-summary-table-tab6"><code>default <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5 method-summary-table-tab6"><code><a href="#fromJson(java.lang.reflect.Type,java.lang.String,org.jdbi.v3.core.config.ConfigRegistry)" class="member-name-link">fromJson</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Type.html" title="class or interface in java.lang.reflect" class="external-link">Type</a>&nbsp;type,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="JsonMapper.TypedJsonMapper.html" title="interface in org.jdbi.v3.json">JsonMapper.TypedJsonMapper</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#forType(org.jdbi.v3.core.qualifier.QualifiedType,org.jdbi.v3.core.config.ConfigRegistry)" class="member-name-link">forType</a><wbr>(<a href="../core/qualifier/QualifiedType.html" title="class in org.jdbi.v3.core.qualifier">QualifiedType</a>&lt;?&gt;&nbsp;type,
+ <a href="../core/config/ConfigRegistry.html" title="class in org.jdbi.v3.core.config">ConfigRegistry</a>&nbsp;config)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">Returns a mapper for a <code>@Json</code> qualified type.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5 method-summary-table-tab6"><code>default <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5 method-summary-table-tab6"><code><a href="#fromJson(java.lang.reflect.Type,java.lang.String,org.jdbi.v3.core.config.ConfigRegistry)" class="member-name-link">fromJson</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Type.html" title="class or interface in java.lang.reflect" class="external-link">Type</a>&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;json,
  <a href="../core/config/ConfigRegistry.html" title="class in org.jdbi.v3.core.config">ConfigRegistry</a>&nbsp;config)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5 method-summary-table-tab6">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5 method-summary-table-tab6">
 <div class="block"><span class="deprecated-label">Deprecated, for removal: This API element is subject to removal in a future version.</span></div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5 method-summary-table-tab6"><code>default <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5 method-summary-table-tab6"><code><a href="#toJson(java.lang.reflect.Type,java.lang.Object,org.jdbi.v3.core.config.ConfigRegistry)" class="member-name-link">toJson</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Type.html" title="class or interface in java.lang.reflect" class="external-link">Type</a>&nbsp;type,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5 method-summary-table-tab6"><code>default <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5 method-summary-table-tab6"><code><a href="#toJson(java.lang.reflect.Type,java.lang.Object,org.jdbi.v3.core.config.ConfigRegistry)" class="member-name-link">toJson</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Type.html" title="class or interface in java.lang.reflect" class="external-link">Type</a>&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value,
  <a href="../core/config/ConfigRegistry.html" title="class in org.jdbi.v3.core.config">ConfigRegistry</a>&nbsp;config)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5 method-summary-table-tab6">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5 method-summary-table-tab6">
 <div class="block"><span class="deprecated-label">Deprecated, for removal: This API element is subject to removal in a future version.</span></div>
 </div>
 </div>
@@ -174,6 +181,27 @@ jdbi3-jackson2 and jdbi3-gson2 are readily available for this.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="JsonMapper.TypedJsonMapper.html" title="interface in org.jdbi.v3.json">JsonMapper.TypedJsonMapper</a></span>&nbsp;<span class="element-name">forType</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Type.html" title="class or interface in java.lang.reflect" class="external-link">Type</a>&nbsp;type,
  <a href="../core/config/ConfigRegistry.html" title="class in org.jdbi.v3.core.config">ConfigRegistry</a>&nbsp;config)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="forType(org.jdbi.v3.core.qualifier.QualifiedType,org.jdbi.v3.core.config.ConfigRegistry)">
+<h3>forType</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="JsonMapper.TypedJsonMapper.html" title="interface in org.jdbi.v3.json">JsonMapper.TypedJsonMapper</a></span>&nbsp;<span class="element-name">forType</span><wbr><span class="parameters">(<a href="../core/qualifier/QualifiedType.html" title="class in org.jdbi.v3.core.qualifier">QualifiedType</a>&lt;?&gt;&nbsp;type,
+ <a href="../core/config/ConfigRegistry.html" title="class in org.jdbi.v3.core.config">ConfigRegistry</a>&nbsp;config)</span></div>
+<div class="block">Returns a mapper for a <code>@Json</code> qualified type. The qualified type carries every qualifier of the
+bound or mapped type, including <a href="Json.html" title="annotation interface in org.jdbi.v3.json"><code>Json</code></a> itself, so a mapper can select a serializer by qualifier.
+The default implementation ignores the qualifiers and calls <a href="#forType(java.lang.reflect.Type,org.jdbi.v3.core.config.ConfigRegistry)"><code>forType(Type, ConfigRegistry)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>type</code> - the qualified type to serialize or deserialize</dd>
+<dd><code>config</code> - the config registry</dd>
+<dt>Returns:</dt>
+<dd>a mapper for the type</dd>
+<dt>Since:</dt>
+<dd>3.56.0</dd>
+</dl>
 </div>
 </section>
 </li>

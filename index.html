@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Jdbi 3 Developer Guide</h1>
 <div class="details">
 <span id="revnumber">version 3.56.0-SNAPSHOT,</span>
-<span id="revdate">12/18/2026 11:39 -0800</span>
+<span id="revdate">12/18/2026 13:56 -0800</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -573,7 +573,11 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <li><a href="#_api_overview">3. API Overview</a>
 <ul class="sectlevel2">
 <li><a href="#_fluent_api">3.1. Fluent API</a></li>
-<li><a href="#_declarative_api">3.2. Declarative API</a></li>
+<li><a href="#_declarative_api">3.2. Declarative API</a>
+<ul class="sectlevel3">
+<li><a href="#_sql_in_separate_files">3.2.1. SQL in separate files</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li><a href="#_core_api_concepts">4. Core API concepts</a>
@@ -849,6 +853,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <li><a href="#_moshi">18.3.4. Moshi</a></li>
 <li><a href="#_operation">18.3.5. Operation</a></li>
 <li><a href="#_usage">18.3.6. Usage</a></li>
+<li><a href="#_additional_qualifiers">18.3.7. Additional qualifiers</a></li>
 </ul>
 </li>
 <li><a href="#_immutables">18.4. Immutables</a></li>
@@ -1889,6 +1894,15 @@ assertThat(userNames).containsExactly(
 <div class="paragraph">
 <p>See the <a href="#sql-objects">chapter on SQL objects</a> for more details about the declarative API.
 The declarative API uses the <a href="#_core_api_concepts">fluent API</a> "under the hood" and the two styles can be mixed.</p>
+</div>
+<div class="sect3">
+<h4 id="_sql_in_separate_files"><a class="anchor" href="#_sql_in_separate_files"></a><a class="link" href="#_sql_in_separate_files">3.2.1. SQL in separate files</a></h4>
+<div class="paragraph">
+<p>SQL Object methods can also load their SQL from <code>.sql</code> files instead of embedding it in Java annotations.
+Add <code>@UseClasspathSqlLocator</code> to the interface and leave the SQL text out of the method annotation, such as <code>@SqlQuery</code>.
+For example, <code>com.example.UserDao.findById()</code> loads the classpath resource <code>com/example/UserDao/findById.sql</code>.
+See <a href="#sqllocator">SQL Object locators</a> for an example and configuration options.</p>
+</div>
 </div>
 </div>
 </div>
@@ -10033,7 +10047,7 @@ Using a text block is an elegant way to specify multi-line SQL statements.
 <span class="type">interface</span> <span class="class">BarDao</span> {
     <span class="comment">// loads classpath resource com/foo/BarDao/query.sql</span>
     <span class="annotation">@SqlQuery</span>
-    <span class="type">void</span> query();
+    <span class="predefined-type">List</span>&lt;<span class="predefined-type">String</span>&gt; query();
 }</code></pre>
 </div>
 </div>
@@ -10063,7 +10077,7 @@ This can be controlled with the <code>stripComments</code> annotation attribute.
 <span class="type">interface</span> <span class="class">BarDao</span> {
     <span class="comment">// loads classpath resource com/foo/BarDao/query.sql without stripping comment lines</span>
     <span class="annotation">@SqlQuery</span>
-    <span class="type">void</span> query();
+    <span class="predefined-type">List</span>&lt;<span class="predefined-type">String</span>&gt; query();
 }</code></pre>
 </div>
 </div>
@@ -11606,6 +11620,31 @@ ClasspathSqlLocator.create().locate(<span class="string"><span class="delimiter"
 </div>
 </div>
 <div class="paragraph">
+<p>If <code>com.foo.BarDao</code> is in a named module, <code>locate(Class, String)</code> needs the module to open the package that holds
+the files to Jdbi. The directory <code>com/foo/BarDao</code> is the package <code>com.foo.BarDao</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java"><span class="annotation">@SuppressWarnings</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">opens</span><span class="delimiter">&quot;</span></span>) <i class="conum" data-value="1"></i><b>(1)</b>
+module com.foo {
+    requires org.jdbi.v3.core;
+    opens com.foo.BarDao to org.jdbi.v3.core;
+}</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>The package holds only SQL files, so <code>javac</code> warns that it is empty.</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><code>locate(String)</code> and <code>getResource</code> use a class loader, which finds the files only if the module opens the package to
+all modules (<code>opens com.foo.BarDao;</code>).</p>
+</div>
+<div class="paragraph">
 <p>By default, any comments in the loaded file are left untouched.
 Comments can be stripped out by instantiating the <code>ClasspathSqlLocator</code> with the <code>removingComments()</code> method:</p>
 </div>
@@ -12612,6 +12651,49 @@ MyJson result = h.createQuery(<span class="string"><span class="delimiter">&quot
     .mapTo(qualifiedType)
     .one();</code></pre>
 </div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_additional_qualifiers"><a class="anchor" href="#_additional_qualifiers"></a><a class="link" href="#_additional_qualifiers">18.3.7. Additional qualifiers</a></h4>
+<div class="paragraph">
+<p>A <code>@Json</code> type can carry more qualifiers, e.g. <code>@Json @Shouting String</code>.
+Jdbi binds and maps it as JSON, and passes the full <a href="./apidocs/org/jdbi/v3/core/qualifier/QualifiedType.html" target="_blank" rel="noopener">QualifiedType</a> to
+<a href="./apidocs/org/jdbi/v3/json/JsonMapper.html#forType(org.jdbi.v3.core.qualifier.QualifiedType,org.jdbi.v3.core.config.ConfigRegistry)" target="_blank" rel="noopener">JsonMapper#forType(QualifiedType, ConfigRegistry)</a>.
+A <code>JsonMapper</code> can override this method to select a serializer by qualifier. The default implementation ignores the qualifiers.</p>
+</div>
+<div class="paragraph">
+<p>The <a href="#_moshi">Moshi</a> mapper passes each qualifier that is annotated with Moshi&#8217;s <code>@JsonQualifier</code> to Moshi. To use a Moshi qualifier, annotate it with both <code>@JsonQualifier</code> and Jdbi&#8217;s <a href="./apidocs/org/jdbi/v3/core/qualifier/Qualifier.html" target="_blank" rel="noopener">@Qualifier</a>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java"><span class="annotation">@Retention</span>(<span class="predefined-type">RetentionPolicy</span>.RUNTIME)
+<span class="annotation">@JsonQualifier</span>
+<span class="annotation">@Qualifier</span>
+<span class="directive">public</span> <span class="annotation">@interface</span> Shouting {}
+
+<span class="directive">public</span> <span class="type">class</span> <span class="class">ShoutingAdapter</span> {
+    <span class="annotation">@ToJson</span>
+    <span class="directive">public</span> <span class="predefined-type">String</span> toJson(<span class="annotation">@Shouting</span> <span class="predefined-type">String</span> value) {
+        <span class="keyword">return</span> value.toUpperCase(<span class="predefined-type">Locale</span>.ROOT);
+    }
+
+    <span class="annotation">@FromJson</span>
+    <span class="annotation">@Shouting</span>
+    <span class="directive">public</span> <span class="predefined-type">String</span> fromJson(<span class="predefined-type">String</span> value) {
+        <span class="keyword">return</span> value.toLowerCase(<span class="predefined-type">Locale</span>.ROOT);
+    }
+}
+
+jdbi.getConfig(MoshiConfig.class).setMoshi(<span class="keyword">new</span> Moshi.Builder().add(<span class="keyword">new</span> ShoutingAdapter()).build());
+
+<span class="type">interface</span> <span class="class">ShoutDao</span> {
+    <span class="annotation">@SqlUpdate</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO shouts (shout) VALUES (:shout)</span><span class="delimiter">&quot;</span></span>)
+    <span class="type">void</span> insert(<span class="annotation">@Json</span> <span class="annotation">@Shouting</span> <span class="predefined-type">String</span> shout);
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In Kotlin, put both annotations on the constructor property of a data class, e.g. <code>data class Shout(@Json @Shouting val shout: String)</code>.</p>
 </div>
 </div>
 </div>
@@ -17702,7 +17784,7 @@ The annotation may be used for method return types, or on <a href="./apidocs/org
 <div id="footer">
 <div id="footer-text">
 Version 3.56.0-SNAPSHOT<br>
-Last updated 12/18/2026 11:39 -0800
+Last updated 12/18/2026 13:56 -0800
 </div>
 </div>
 </body>

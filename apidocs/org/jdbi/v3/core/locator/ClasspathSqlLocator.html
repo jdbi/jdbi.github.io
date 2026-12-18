@@ -319,7 +319,8 @@ access to the resource.</div>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;methodName)</span></div>
 <div class="block">Locates SQL for the given type and name. Example: Given a type <code>com.foo.Bar</code> and a name of
 <code>baz</code>, looks for a resource named <code>com/foo/Bar/baz.sql</code> on the classpath and returns its
-contents as a String.</div>
+contents as a String. If the type is in a named module, the package that holds the resource
+(<code>com.foo.Bar</code> in the example) must be open to the <code>org.jdbi.v3.core</code> module.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>type</code> - the type that "owns" the given SQL. Dictates the directory path to the SQL resource file on the
