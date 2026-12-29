@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Jdbi 3 Developer Guide</h1>
 <div class="details">
 <span id="revnumber">version 3.56.1-SNAPSHOT,</span>
-<span id="revdate">12/29/2026 14:35 -0800</span>
+<span id="revdate">12/29/2026 15:43 -0800</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -2627,18 +2627,43 @@ Please consult the documentation for the database driver first before filing a b
 <p>The <a href="./apidocs/org/jdbi/v3/core/statement/OutParameters.html" target="_blank" rel="noopener">OutParameters</a> object can either be returned from the Call using <a href="./apidocs/org/jdbi/v3/core/statement/Call.html#invoke()" target="_blank" rel="noopener">Call#invoke()</a> or it can be processed as a consumer argument with <a href="./apidocs/org/jdbi/v3/core/statement/Call.html#invoke(java.util.function.Consumer)" target="_blank" rel="noopener">Call#invoke(Consumer)</a> or a function argument with
 <a href="./apidocs/org/jdbi/v3/core/statement/Call.html#invoke(java.util.function.Function)" target="_blank" rel="noopener">Call#invoke(Function)</a>.</p>
 </div>
-<div class="admonitionblock warning">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-warning" title="Warning"></i>
-</td>
-<td class="content">
-Due to design constraints within JDBC, the parameter data types available through <a href="./apidocs/org/jdbi/v3/core/statement/OutParameters.html" target="_blank" rel="noopener">OutParameters</a> are limited to those types supported directly by JDBC.
-This cannot be expanded through e.g. mapper registration.
-</td>
-</tr>
-</table>
+</div>
+<div class="sect4">
+<h5 id="_mapping_an_output_parameter"><a class="anchor" href="#_mapping_an_output_parameter"></a><a class="link" href="#_mapping_an_output_parameter">Mapping an output parameter</a></h5>
+<div class="paragraph">
+<p>A <code>Call</code> reads output parameters through JDBC&#8217;s <code>CallableStatement</code>.
+To convert an output value, pass a <a href="./apidocs/org/jdbi/v3/core/statement/CallableStatementMapper.html" target="_blank" rel="noopener">CallableStatementMapper</a> to <code>registerOutParameter</code>.</p>
+</div>
+<div class="paragraph">
+<p>For example, suppose the PostgreSQL function <code>account_info(active boolean, OUT profile jsonb)</code> returns a JSON object or SQL <code>NULL</code>.
+With the <a href="#_jackson_2">Jackson 2</a> plugin installed, the following example uses the configured JSON mapper to read the object as a <code>Map&lt;String, Object&gt;</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java"><span class="directive">private</span> <span class="directive">static</span> <span class="predefined-type">Map</span>&lt;?, ?&gt; readProfile(Handle handle, <span class="type">boolean</span> active) {
+    ConfigRegistry config = handle.getConfig();
+    QualifiedType&lt;<span class="predefined-type">Map</span>&lt;<span class="predefined-type">String</span>, <span class="predefined-type">Object</span>&gt;&gt; type = QualifiedType.of(<span class="keyword">new</span> GenericType&lt;<span class="predefined-type">Map</span>&lt;<span class="predefined-type">String</span>, <span class="predefined-type">Object</span>&gt;&gt;() {})
+        .with(Json.class);
+    TypedJsonMapper mapper = config.get(JsonConfig.class).getJsonMapper().forType(type, config);
+
+    <span class="keyword">try</span> (Call call = handle.createCall(<span class="string"><span class="delimiter">&quot;</span><span class="content">{:profile = call account_info(:active)}</span><span class="delimiter">&quot;</span></span>)) {
+        OutParameters result = call.bind(<span class="string"><span class="delimiter">&quot;</span><span class="content">active</span><span class="delimiter">&quot;</span></span>, active)
+            .registerOutParameter(<span class="string"><span class="delimiter">&quot;</span><span class="content">profile</span><span class="delimiter">&quot;</span></span>, <span class="predefined-type">Types</span>.OTHER, (position, statement) -&gt; {
+                <span class="predefined-type">Object</span> json = statement.getObject(position);
+                <span class="keyword">return</span> json == <span class="predefined-constant">null</span> ? <span class="predefined-constant">null</span> : mapper.fromJson(json.toString(), config);
+            })
+            .invoke();
+        <span class="keyword">return</span> result.getObject(<span class="string"><span class="delimiter">&quot;</span><span class="content">profile</span><span class="delimiter">&quot;</span></span>, <span class="predefined-type">Map</span>.class);
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The PostgreSQL driver expects <code>getObject</code> for the <code>jsonb</code> output registered as <code>Types.OTHER</code>.
+Check for SQL <code>NULL</code> before passing the JSON text to the mapper.</p>
+</div>
+<div class="paragraph">
+<p>If you only need the JSON text, register the parameter without a mapper and call <a href="./apidocs/org/jdbi/v3/core/statement/OutParameters.html#getString(java.lang.String)" target="_blank" rel="noopener">OutParameters#getString()</a>, which returns <code>null</code> for SQL <code>NULL</code>.</p>
 </div>
 </div>
 <div class="sect4">
@@ -17809,7 +17834,7 @@ The annotation may be used for method return types, or on <a href="./apidocs/org
 <div id="footer">
 <div id="footer-text">
 Version 3.56.1-SNAPSHOT<br>
-Last updated 12/29/2026 14:35 -0800
+Last updated 12/29/2026 15:43 -0800
 </div>
 </div>
 </body>
