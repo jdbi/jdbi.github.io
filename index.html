@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Jdbi 3 Developer Guide</h1>
 <div class="details">
 <span id="revnumber">version 3.56.1-SNAPSHOT,</span>
-<span id="revdate">12/27/2026 16:52 -0800</span>
+<span id="revdate">12/29/2026 13:48 -0800</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -7537,11 +7537,14 @@ If this setting is <code>true</code>, then statements are attached by default.</
 </div></div></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">unusedBindingsAllowed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">unusedBindingAllowed</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">boolean</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock"><code>false</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">All bindings to a SQL operation must be used or an exception is thrown. If this setting is <code>true</code>, then unused bindings in a SQL operation are
-ignored.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">By default, Jdbi rejects bindings for statements with no parameters.
+For statements with positional parameters (<code>?</code>), Jdbi also rejects extra positional arguments.
+Set this option to <code>true</code> to allow both.
+For named parameters, Jdbi looks up only the names in the SQL statement.
+For example, <code>select :id</code> accepts a binding for <code>id</code> and an extra binding for <code>name</code> even with the default setting.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"><a href="./apidocs/org/jdbi/v3/core/statement/StatementExceptions.html" target="_blank" rel="noopener">StatementExceptions</a></p></td>
@@ -8445,8 +8448,7 @@ When connection pooling is in use, prefer transaction-scoped settings (for examp
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-Jdbi normally rejects a statement when every one of its declared parameters goes unused.
-A preflight argument that the <strong>main</strong> statement does not also use is fine as long as the main statement declares at least one parameter of its own.
+A preflight argument that the <strong>main</strong> statement does not also use is fine as long as the main statement declares at least one named parameter of its own.
 However, if the main statement declares no parameters at all but the method takes an argument used only by the preflight, annotate the method with <a href="./apidocs/org/jdbi/v3/sqlobject/customizer/AllowUnusedBindings.html" target="_blank" rel="noopener">@AllowUnusedBindings</a> so the main statement does not fail on that preflight-only argument.
 </td>
 </tr>
@@ -14023,12 +14025,16 @@ val result = handle.createQuery(&quot;SELECT id, planet, moon FROM orbits&quot;)
 </div>
 </div>
 <div class="paragraph">
-<p>Parameter binding supports individual primitive types as well as Kotlin or JavaBean style objects as a parameter (referenced in binding as
-<code>:paramName.propertyName</code>).
-No annotations are needed.</p>
+<p>The plugin binds primitive values and properties of Kotlin objects by parameter name.
+For example, an <code>@SqlBatch</code> method with a <code>tablets: Collection&lt;Tablet&gt;</code> parameter can bind
+<code>:tablets.retailer.name</code> and <code>:tablets.retailer.address.street</code> for each tablet without binding annotations.
+Use <a href="./apidocs/org/jdbi/v3/sqlobject/customizer/BindBean.html" target="_blank" rel="noopener">@BindBean</a> or <a href="./apidocs/org/jdbi/v3/sqlobject/customizer/BindPojo.html" target="_blank" rel="noopener">@BindPojo</a> for Java objects.</p>
 </div>
 <div class="paragraph">
-<p>You can install this plugin via: <code>Jdbi.installPlugin(KotlinSqlObjectPlugin())</code>.</p>
+<p>When reading rows, use <a href="./apidocs/org/jdbi/v3/core/mapper/Nested.html" target="_blank" rel="noopener">@Nested</a> on each nested constructor parameter.
+For example, <code>@param:Nested("retailer") val retailer: Retailer</code> maps the column <code>retailer_name</code> to <code>retailer.name</code>.
+If <code>Retailer</code> declares <code>@param:Nested("address") val address: Address</code>, the prefixes combine to map
+<code>retailer_address_street</code> to <code>retailer.address.street</code>.</p>
 </div>
 <div class="paragraph">
 <p>An example from the test class:</p>
@@ -15453,7 +15459,7 @@ getHandle().getConfig(InjectedDependencies.class).dep</code></pre>
 This is because JDBC drivers will not bind arguments <em>inside string literals</em>.</p>
 </div>
 <div class="paragraph">
-<p>It never gets that far, though&#8201;&#8212;&#8201;this query will throw an exception, because we don&#8217;t allow unused argument bindings by default.</p>
+<p>By default, Jdbi throws an exception here because the query has a binding for <code>search</code> but no parameters.</p>
 </div>
 <div class="paragraph">
 <p>The solution is to use SQL string concatenation:</p>
@@ -17803,7 +17809,7 @@ The annotation may be used for method return types, or on <a href="./apidocs/org
 <div id="footer">
 <div id="footer-text">
 Version 3.56.1-SNAPSHOT<br>
-Last updated 12/27/2026 16:52 -0800
+Last updated 12/29/2026 13:48 -0800
 </div>
 </div>
 </body>

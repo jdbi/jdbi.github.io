@@ -357,7 +357,7 @@ executed by Jdbi.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setUnusedBindingAllowed(boolean)" class="member-name-link">setUnusedBindingAllowed</a><wbr>(boolean&nbsp;unusedBindingAllowed)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets whether or not an exception should be thrown when any arguments are given to a query but not actually used in it.</div>
+<div class="block">Controls the checks for unused bindings.</div>
 </div>
 </div>
 </div>
@@ -685,12 +685,15 @@ driver.</div>
 <h3>setUnusedBindingAllowed</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SqlStatements.html" title="class in org.jdbi.v3.core.statement">SqlStatements</a></span>&nbsp;<span class="element-name">setUnusedBindingAllowed</span><wbr><span class="parameters">(boolean&nbsp;unusedBindingAllowed)</span></div>
-<div class="block">Sets whether or not an exception should be thrown when any arguments are given to a query but not actually used in it.
-Unused bindings tend to be bugs or oversights, but are not always.
-Defaults to false: unused bindings are not allowed.</div>
+<div class="block">Controls the checks for unused bindings. By default, Jdbi rejects bindings
+for statements with no parameters. For statements with positional parameters,
+it also rejects extra positional arguments.
+<p>
+For statements with named parameters, Jdbi looks up each required name
+and ignores extra names regardless of this setting.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>unusedBindingAllowed</code> - the new setting</dd>
+<dd><code>unusedBindingAllowed</code> - whether to allow unused bindings (default <code>false</code>)</dd>
 <dt>Returns:</dt>
 <dd>this</dd>
 <dt>See Also:</dt>
