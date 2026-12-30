@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Jdbi 3 Developer Guide</h1>
 <div class="details">
 <span id="revnumber">version 3.56.1-SNAPSHOT,</span>
-<span id="revdate">12/29/2026 18:58 -0800</span>
+<span id="revdate">12/30/2026 11:57 -0800</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -17487,6 +17487,14 @@ you&#8217;ll have to inform the Graal VM ahead of time (during the image build p
 </div>
 </div>
 <div class="paragraph">
+<p>To bind an object with <code>bindBean()</code> or <code>@BindBean</code>, register its class with <code>"allPublicMethods": true</code>.
+If the class is not known at build time, register a public interface that declares the getters instead.
+With <code>--exact-reachability-metadata</code>, also register the names that the Java bean <code>Introspector</code> looks up.
+For a type <code>com.example.Person</code>, these are <code>com.example.PersonBeanInfo</code> and <code>com.example.PersonCustomizer</code>, even if they do not exist.
+If the type is a class, register the same two names for each of its superclasses.
+Jdbi registers these names for <code>Object</code>, and registers <code>Map.Entry</code> completely.</p>
+</div>
+<div class="paragraph">
 <p>SQL objects that use the <a href="#generator">code generator</a> need no reachability metadata.
 The generator registers each implementation with the <code>ServiceLoader</code>, which native-image supports without configuration.</p>
 </div>
@@ -17834,7 +17842,7 @@ The annotation may be used for method return types, or on <a href="./apidocs/org
 <div id="footer">
 <div id="footer-text">
 Version 3.56.1-SNAPSHOT<br>
-Last updated 12/29/2026 18:58 -0800
+Last updated 12/30/2026 11:57 -0800
 </div>
 </div>
 </body>
