@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Jdbi 3 Developer Guide</h1>
 <div class="details">
 <span id="revnumber">version 3.56.1-SNAPSHOT,</span>
-<span id="revdate">12/30/2026 11:57 -0800</span>
+<span id="revdate">12/30/2026 12:52 -0800</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -1798,30 +1798,30 @@ Use Builder style objects to wire up your SQL to rich Java data types.</p>
 <pre class="CodeRay highlight"><code data-lang="java">Jdbi jdbi = Jdbi.create(<span class="string"><span class="delimiter">&quot;</span><span class="content">jdbc:h2:mem:test</span><span class="delimiter">&quot;</span></span>); <span class="comment">// (H2 in-memory database)</span>
 
 <span class="predefined-type">List</span>&lt;User&gt; users = jdbi.withHandle(handle -&gt; {
-    handle.execute(<span class="string"><span class="delimiter">&quot;</span><span class="content">CREATE TABLE </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> (id INTEGER PRIMARY KEY, </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="content"> VARCHAR)</span><span class="delimiter">&quot;</span></span>);
+    handle.execute(<span class="string"><span class="delimiter">&quot;</span><span class="content">CREATE TABLE users (id INTEGER PRIMARY KEY, name VARCHAR)</span><span class="delimiter">&quot;</span></span>);
 
     <span class="comment">// Inline positional parameters</span>
-    handle.execute(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> (id, </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="content">) VALUES (?, ?)</span><span class="delimiter">&quot;</span></span>, <span class="integer">0</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">Alice</span><span class="delimiter">&quot;</span></span>);
+    handle.execute(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO users (id, name) VALUES (?, ?)</span><span class="delimiter">&quot;</span></span>, <span class="integer">0</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">Alice</span><span class="delimiter">&quot;</span></span>);
 
     <span class="comment">// Positional parameters</span>
-    handle.createUpdate(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> (id, </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="content">) VALUES (?, ?)</span><span class="delimiter">&quot;</span></span>)
+    handle.createUpdate(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO users (id, name) VALUES (?, ?)</span><span class="delimiter">&quot;</span></span>)
             .bind(<span class="integer">0</span>, <span class="integer">1</span>) <span class="comment">// 0-based parameter indexes</span>
             .bind(<span class="integer">1</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">Bob</span><span class="delimiter">&quot;</span></span>)
             .execute();
 
     <span class="comment">// Named parameters</span>
-    handle.createUpdate(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> (id, </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="content">) VALUES (:id, :name)</span><span class="delimiter">&quot;</span></span>)
+    handle.createUpdate(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO users (id, name) VALUES (:id, :name)</span><span class="delimiter">&quot;</span></span>)
             .bind(<span class="string"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>, <span class="integer">2</span>)
             .bind(<span class="string"><span class="delimiter">&quot;</span><span class="content">name</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">Clarice</span><span class="delimiter">&quot;</span></span>)
             .execute();
 
     <span class="comment">// Named parameters from bean properties</span>
-    handle.createUpdate(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> (id, </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="content">) VALUES (:id, :name)</span><span class="delimiter">&quot;</span></span>)
+    handle.createUpdate(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO users (id, name) VALUES (:id, :name)</span><span class="delimiter">&quot;</span></span>)
             .bindBean(<span class="keyword">new</span> User(<span class="integer">3</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">David</span><span class="delimiter">&quot;</span></span>))
             .execute();
 
     <span class="comment">// Easy mapping to any type</span>
-    <span class="keyword">return</span> handle.createQuery(<span class="string"><span class="delimiter">&quot;</span><span class="content">SELECT * FROM </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> ORDER BY </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="delimiter">&quot;</span></span>)
+    <span class="keyword">return</span> handle.createQuery(<span class="string"><span class="delimiter">&quot;</span><span class="content">SELECT * FROM users ORDER BY name</span><span class="delimiter">&quot;</span></span>)
             .mapToBean(User.class)
             .list();
 });
@@ -1849,19 +1849,19 @@ assertThat(users).containsExactly(
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="java"><span class="comment">// Declare the API using annotations on a Java interface</span>
 <span class="directive">public</span> <span class="type">interface</span> <span class="class">UserDao</span> {
-    <span class="annotation">@SqlUpdate</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">CREATE TABLE </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> (id INTEGER PRIMARY KEY, </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="content"> VARCHAR)</span><span class="delimiter">&quot;</span></span>)
+    <span class="annotation">@SqlUpdate</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">CREATE TABLE users (id INTEGER PRIMARY KEY, name VARCHAR)</span><span class="delimiter">&quot;</span></span>)
     <span class="type">void</span> createTable();
 
-    <span class="annotation">@SqlUpdate</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> (id, </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="content">) VALUES (?, ?)</span><span class="delimiter">&quot;</span></span>)
+    <span class="annotation">@SqlUpdate</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO users (id, name) VALUES (?, ?)</span><span class="delimiter">&quot;</span></span>)
     <span class="type">void</span> insertPositional(<span class="type">int</span> id, <span class="predefined-type">String</span> name);
 
-    <span class="annotation">@SqlUpdate</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> (id, </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="content">) VALUES (:id, :name)</span><span class="delimiter">&quot;</span></span>)
+    <span class="annotation">@SqlUpdate</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO users (id, name) VALUES (:id, :name)</span><span class="delimiter">&quot;</span></span>)
     <span class="type">void</span> insertNamed(<span class="annotation">@Bind</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>) <span class="type">int</span> id, <span class="annotation">@Bind</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">name</span><span class="delimiter">&quot;</span></span>) <span class="predefined-type">String</span> name);
 
-    <span class="annotation">@SqlUpdate</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> (id, </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="content">) VALUES (:id, :name)</span><span class="delimiter">&quot;</span></span>)
+    <span class="annotation">@SqlUpdate</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO users (id, name) VALUES (:id, :name)</span><span class="delimiter">&quot;</span></span>)
     <span class="type">void</span> insertBean(<span class="annotation">@BindBean</span> User user);
 
-    <span class="annotation">@SqlQuery</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">SELECT * FROM </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> ORDER BY </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="delimiter">&quot;</span></span>)
+    <span class="annotation">@SqlQuery</span>(<span class="string"><span class="delimiter">&quot;</span><span class="content">SELECT * FROM users ORDER BY name</span><span class="delimiter">&quot;</span></span>)
     <span class="annotation">@RegisterBeanMapper</span>(User.class)
     <span class="predefined-type">List</span>&lt;User&gt; listUsers();
 }</code></pre>
@@ -2158,7 +2158,7 @@ See also <a href="./apidocs/org/jdbi/v3/core/Handle.html#createScript(java.lang.
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="java"><span class="predefined-type">List</span>&lt;<span class="predefined-type">Map</span>&lt;<span class="predefined-type">String</span>, <span class="predefined-type">Object</span>&gt;&gt; users =
-    handle.createQuery(<span class="string"><span class="delimiter">&quot;</span><span class="content">SELECT id, </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="content"> FROM </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> ORDER BY id ASC</span><span class="delimiter">&quot;</span></span>)
+    handle.createQuery(<span class="string"><span class="delimiter">&quot;</span><span class="content">SELECT id, name FROM users ORDER BY id ASC</span><span class="delimiter">&quot;</span></span>)
         .mapToMap()
         .list();
 
@@ -2392,7 +2392,7 @@ method which binds simple positional parameters.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code data-lang="java">count = handle.execute(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> (id, </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="content">) VALUES(?, ?)</span><span class="delimiter">&quot;</span></span>, <span class="integer">4</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">Alice</span><span class="delimiter">&quot;</span></span>);
+<pre class="CodeRay highlight"><code data-lang="java">count = handle.execute(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO users (id, name) VALUES(?, ?)</span><span class="delimiter">&quot;</span></span>, <span class="integer">4</span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">Alice</span><span class="delimiter">&quot;</span></span>);
 assertThat(count).isOne();</code></pre>
 </div>
 </div>
@@ -2401,7 +2401,7 @@ assertThat(count).isOne();</code></pre>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code data-lang="java"><span class="type">int</span> count = handle.createUpdate(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> (id, </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="content">) VALUES(:id, :name)</span><span class="delimiter">&quot;</span></span>)
+<pre class="CodeRay highlight"><code data-lang="java"><span class="type">int</span> count = handle.createUpdate(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO users (id, name) VALUES(:id, :name)</span><span class="delimiter">&quot;</span></span>)
     .bind(<span class="string"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>, <span class="integer">3</span>)
     .bind(<span class="string"><span class="delimiter">&quot;</span><span class="content">name</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">Charlie</span><span class="delimiter">&quot;</span></span>)
     .execute();
@@ -2460,7 +2460,7 @@ to ensure Jdbi knows the types of your arguments, even if they may be <code>null
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code data-lang="java">PreparedBatch batch = handle.prepareBatch(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> (id, </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="content">) VALUES(:id, :name)</span><span class="delimiter">&quot;</span></span>);
+<pre class="CodeRay highlight"><code data-lang="java">PreparedBatch batch = handle.prepareBatch(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO users (id, name) VALUES(:id, :name)</span><span class="delimiter">&quot;</span></span>);
 <span class="keyword">for</span> (<span class="type">int</span> i = <span class="integer">100</span>; i &lt; <span class="integer">5000</span>; i++) {
     batch.bind(<span class="string"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>, i).bind(<span class="string"><span class="delimiter">&quot;</span><span class="content">name</span><span class="delimiter">&quot;</span></span>, <span class="string"><span class="delimiter">&quot;</span><span class="content">User:</span><span class="delimiter">&quot;</span></span> + i).add();
 }
@@ -2748,8 +2748,10 @@ The statements can be executed in a single <strong>Batch</strong> or individuall
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code data-lang="java"><span class="keyword">try</span> (Script script = handle.createScript(<span class="string"><span class="delimiter">&quot;</span><span class="content">INSERT INTO </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> VALUES(3, 'Charlie');</span><span class="delimiter">&quot;</span></span>
-        + <span class="string"><span class="delimiter">&quot;</span><span class="content">UPDATE </span><span class="char">\&quot;</span><span class="content">user</span><span class="char">\&quot;</span><span class="content"> SET </span><span class="char">\&quot;</span><span class="content">name</span><span class="char">\&quot;</span><span class="content">='Bobby Tables' WHERE id=2;</span><span class="delimiter">&quot;</span></span>)) {
+<pre class="CodeRay highlight"><code data-lang="java"><span class="keyword">try</span> (Script script = handle.createScript(<span class="string"><span class="delimiter">&quot;</span><span class="delimiter">&quot;</span></span><span class="string"><span class="delimiter">&quot;</span><span class="content">
+        INSERT INTO users VALUES(3, 'Charlie');
+        UPDATE users SET name='Bobby Tables' WHERE id=2;
+        </span><span class="delimiter">&quot;</span></span><span class="string"><span class="delimiter">&quot;</span><span class="delimiter">&quot;</span></span>)) {
     <span class="type">int</span><span class="type">[]</span> results = script.execute();
 
     assertThat(results).containsExactly(<span class="integer">1</span>, <span class="integer">1</span>);
@@ -17842,7 +17844,7 @@ The annotation may be used for method return types, or on <a href="./apidocs/org
 <div id="footer">
 <div id="footer-text">
 Version 3.56.1-SNAPSHOT<br>
-Last updated 12/30/2026 11:57 -0800
+Last updated 12/30/2026 12:52 -0800
 </div>
 </div>
 </body>
