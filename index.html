@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Jdbi 3 Developer Guide</h1>
 <div class="details">
 <span id="revnumber">version 3.56.1-SNAPSHOT,</span>
-<span id="revdate">12/30/2026 12:52 -0800</span>
+<span id="revdate">12/30/2026 14:05 -0800</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -13882,7 +13882,7 @@ fun testFindById() {
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="kotlin">val qry = handle.createQuery(&quot;SELECT id, name FROM something WHERE id = :id&quot;)
-val things = qry.bind(&quot;id&quot;, brian.id).mapTo&lt;Thing&gt;.list()</code></pre>
+val things = qry.bind(&quot;id&quot;, brian.id).mapTo&lt;Thing&gt;().list()</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -13890,9 +13890,23 @@ val things = qry.bind(&quot;id&quot;, brian.id).mapTo&lt;Thing&gt;.list()</code>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code data-lang="kotlin">qryAll.mapTo&lt;Thing&gt;.useSequence {
+<pre class="CodeRay highlight"><code data-lang="kotlin">qryAll.mapTo&lt;Thing&gt;().useSequence {
     it.forEach(::println)
 }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>mapTo&lt;T&gt;()</code> looks up the full type, including its type arguments.
+A mapper that is registered for a raw generic class, such as <code>Id::class.java</code>, does not apply to <code>mapTo&lt;Id&lt;User&gt;&gt;()</code>.
+To map every <code>Id&lt;&#8230;&#8203;&gt;</code> type with one mapper, register a factory that compares the erased type:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="kotlin">handle.registerRowMapper(
+    RowMapperFactory { type, _ -&gt;
+        if (getErasedType(type) == Id::class.java) Optional.of(idMapper) else Optional.empty()
+    }
+)</code></pre>
 </div>
 </div>
 </div>
@@ -13939,7 +13953,7 @@ registerColumnMapper(object : GenericType&lt;List&lt;A&gt;&gt;() {}) { rs, col, 
 <p>For a primary constructor parameter, register <code>GenericType&lt;List&lt;A&gt;&gt;</code> without the annotation, or a mapper class.</p>
 </li>
 <li>
-<p>For a <code>var</code> member property or a SqlObject method that maps a <code>List&lt;A&gt;</code>, register <code>GenericType&lt;List&lt;@JvmSuppressWildcards A&gt;&gt;</code>.</p>
+<p>For a <code>var</code> member property, a SqlObject method that maps a <code>List&lt;A&gt;</code>, or <code>mapTo&lt;List&lt;A&gt;&gt;()</code>, register <code>GenericType&lt;List&lt;@JvmSuppressWildcards A&gt;&gt;</code>.</p>
 </li>
 <li>
 <p>If you map the type in both places, register the mapper twice, once with each form.</p>
@@ -17844,7 +17858,7 @@ The annotation may be used for method return types, or on <a href="./apidocs/org
 <div id="footer">
 <div id="footer-text">
 Version 3.56.1-SNAPSHOT<br>
-Last updated 12/30/2026 12:52 -0800
+Last updated 12/30/2026 14:05 -0800
 </div>
 </div>
 </body>
