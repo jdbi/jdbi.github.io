@@ -73,7 +73,14 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/Retention.html" title="class or interface in java.lang.annotation" class="external-link">@Retention</a>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/RetentionPolicy.html#RUNTIME" title="class or interface in java.lang.annotation" class="external-link">RUNTIME</a>)
 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/Target.html" title="class or interface in java.lang.annotation" class="external-link">@Target</a>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/annotation/ElementType.html#METHOD" title="class or interface in java.lang.annotation" class="external-link">METHOD</a>)
 </span><span class="modifiers">public @interface </span><span class="element-name type-name-label">SqlCall</span></div>
-<div class="block">Support for stored proc invocation. Return value must be either null or OutParameters at present.</div>
+<div class="block">Calls a stored procedure. The method returns one of these:
+<ul>
+    <li><code>void</code></li>
+    <li><a href="../../core/statement/OutParameters.html" title="class in org.jdbi.v3.core.statement"><code>OutParameters</code></a></li>
+    <li>the value of its only <a href="../customizer/OutParameter.html" title="annotation interface in org.jdbi.v3.sqlobject.customizer"><code>OutParameter</code></a>, mapped to the return type and the
+    qualifiers of the method</li>
+    <li>the result of a <code>Function&lt;OutParameters, T&gt;</code> argument</li>
+</ul></div>
 </div>
 </section>
 <section class="summary">

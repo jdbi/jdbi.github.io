@@ -63,6 +63,12 @@ loadScripts(document, 'script');</script>
 <li><a href="#getObject(int,java.lang.Class)" tabindex="0">getObject(int, Class)</a></li>
 <li><a href="#getObject(java.lang.String)" tabindex="0">getObject(String)</a></li>
 <li><a href="#getObject(int)" tabindex="0">getObject(int)</a></li>
+<li><a href="#getParameter(java.lang.String,java.lang.Class)" tabindex="0">getParameter(String, Class)</a></li>
+<li><a href="#getParameter(java.lang.String,org.jdbi.v3.core.generic.GenericType)" tabindex="0">getParameter(String, GenericType)</a></li>
+<li><a href="#getParameter(java.lang.String,org.jdbi.v3.core.qualifier.QualifiedType)" tabindex="0">getParameter(String, QualifiedType)</a></li>
+<li><a href="#getParameter(int,java.lang.Class)" tabindex="0">getParameter(int, Class)</a></li>
+<li><a href="#getParameter(int,org.jdbi.v3.core.generic.GenericType)" tabindex="0">getParameter(int, GenericType)</a></li>
+<li><a href="#getParameter(int,org.jdbi.v3.core.qualifier.QualifiedType)" tabindex="0">getParameter(int, QualifiedType)</a></li>
 <li><a href="#getString(java.lang.String)" tabindex="0">getString(String)</a></li>
 <li><a href="#getString(int)" tabindex="0">getString(int)</a></li>
 <li><a href="#getBytes(java.lang.String)" tabindex="0">getBytes(String)</a></li>
@@ -270,6 +276,42 @@ of the call. Reading from OutParameters whose statement is closed throws an exce
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Retrieves an out parameter and casts it to a specific type.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getParameter(int,java.lang.Class)" class="member-name-link">getParameter</a><wbr>(int&nbsp;pos,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Maps an out parameter with the <a href="../mapper/ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> for the given type, as a query maps a column.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getParameter(int,org.jdbi.v3.core.generic.GenericType)" class="member-name-link">getParameter</a><wbr>(int&nbsp;pos,
+ <a href="../generic/GenericType.html" title="class in org.jdbi.v3.core.generic">GenericType</a>&lt;T&gt;&nbsp;type)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Maps an out parameter with the <a href="../mapper/ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> for the given type, as a query maps a column.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getParameter(int,org.jdbi.v3.core.qualifier.QualifiedType)" class="member-name-link">getParameter</a><wbr>(int&nbsp;pos,
+ <a href="../qualifier/QualifiedType.html" title="class in org.jdbi.v3.core.qualifier">QualifiedType</a>&lt;T&gt;&nbsp;type)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Maps an out parameter with the <a href="../mapper/ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> for the given type, as a query maps a column.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getParameter(java.lang.String,java.lang.Class)" class="member-name-link">getParameter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Maps an out parameter with the <a href="../mapper/ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> for the given type, as a query maps a column.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getParameter(java.lang.String,org.jdbi.v3.core.generic.GenericType)" class="member-name-link">getParameter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ <a href="../generic/GenericType.html" title="class in org.jdbi.v3.core.generic">GenericType</a>&lt;T&gt;&nbsp;type)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Maps an out parameter with the <a href="../mapper/ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> for the given type, as a query maps a column.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;T</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getParameter(java.lang.String,org.jdbi.v3.core.qualifier.QualifiedType)" class="member-name-link">getParameter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ <a href="../qualifier/QualifiedType.html" title="class in org.jdbi.v3.core.qualifier">QualifiedType</a>&lt;T&gt;&nbsp;type)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Maps an out parameter with the <a href="../mapper/ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> for the given type, as a query maps a column.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../result/ResultBearing.html" title="interface in org.jdbi.v3.core.result">ResultBearing</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getResultSet()" class="member-name-link">getResultSet</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -446,6 +488,162 @@ already closed, for example by <a href="Call.html#invoke(java.util.function.Func
 <dd><code>pos</code> - The out parameter index</dd>
 <dt>Returns:</dt>
 <dd>The value as an Object. Can be null.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getParameter(java.lang.String,java.lang.Class)">
+<h3>getParameter</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@Nullable
+</span><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">getParameter</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type)</span></div>
+<div class="block">Maps an out parameter with the <a href="../mapper/ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> for the given type, as a query maps a column.
+The parameter must be registered without a <a href="CallableStatementMapper.html" title="interface in org.jdbi.v3.core.statement"><code>CallableStatementMapper</code></a>.
+The driver must support the conversion for output parameters, which can be stricter than for a result set.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="getParameter(java.lang.String,java.lang.Class)-type-param-T"><code>T</code> - The mapped type</span></dd>
+<dt>Parameters:</dt>
+<dd><code>name</code> - The out parameter name</dd>
+<dd><code>type</code> - The type to map to</dd>
+<dt>Returns:</dt>
+<dd>The mapped value. Null if the column mapper returns null.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="../mapper/NoSuchMapperException.html" title="class in org.jdbi.v3.core.mapper">NoSuchMapperException</a></code> - If no column mapper is registered for the type</dd>
+<dt>Since:</dt>
+<dd>3.57.0</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getParameter(java.lang.String,org.jdbi.v3.core.generic.GenericType)">
+<h3>getParameter</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@Nullable
+</span><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">getParameter</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ <a href="../generic/GenericType.html" title="class in org.jdbi.v3.core.generic">GenericType</a>&lt;T&gt;&nbsp;type)</span></div>
+<div class="block">Maps an out parameter with the <a href="../mapper/ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> for the given type, as a query maps a column.
+The parameter must be registered without a <a href="CallableStatementMapper.html" title="interface in org.jdbi.v3.core.statement"><code>CallableStatementMapper</code></a>.
+The driver must support the conversion for output parameters, which can be stricter than for a result set.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="getParameter(java.lang.String,org.jdbi.v3.core.generic.GenericType)-type-param-T"><code>T</code> - The mapped type</span></dd>
+<dt>Parameters:</dt>
+<dd><code>name</code> - The out parameter name</dd>
+<dd><code>type</code> - The type to map to</dd>
+<dt>Returns:</dt>
+<dd>The mapped value. Null if the column mapper returns null.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="../mapper/NoSuchMapperException.html" title="class in org.jdbi.v3.core.mapper">NoSuchMapperException</a></code> - If no column mapper is registered for the type</dd>
+<dt>Since:</dt>
+<dd>3.57.0</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getParameter(java.lang.String,org.jdbi.v3.core.qualifier.QualifiedType)">
+<h3>getParameter</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@Nullable
+</span><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">getParameter</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ <a href="../qualifier/QualifiedType.html" title="class in org.jdbi.v3.core.qualifier">QualifiedType</a>&lt;T&gt;&nbsp;type)</span></div>
+<div class="block">Maps an out parameter with the <a href="../mapper/ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> for the given type, as a query maps a column.
+The parameter must be registered without a <a href="CallableStatementMapper.html" title="interface in org.jdbi.v3.core.statement"><code>CallableStatementMapper</code></a>.
+The driver must support the conversion for output parameters, which can be stricter than for a result set.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="getParameter(java.lang.String,org.jdbi.v3.core.qualifier.QualifiedType)-type-param-T"><code>T</code> - The mapped type</span></dd>
+<dt>Parameters:</dt>
+<dd><code>name</code> - The out parameter name</dd>
+<dd><code>type</code> - The type to map to</dd>
+<dt>Returns:</dt>
+<dd>The mapped value. Null if the column mapper returns null.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="../mapper/NoSuchMapperException.html" title="class in org.jdbi.v3.core.mapper">NoSuchMapperException</a></code> - If no column mapper is registered for the type</dd>
+<dt>Since:</dt>
+<dd>3.57.0</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getParameter(int,java.lang.Class)">
+<h3>getParameter</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@Nullable
+</span><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">getParameter</span><wbr><span class="parameters">(int&nbsp;pos,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type)</span></div>
+<div class="block">Maps an out parameter with the <a href="../mapper/ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> for the given type, as a query maps a column.
+The parameter must be registered without a <a href="CallableStatementMapper.html" title="interface in org.jdbi.v3.core.statement"><code>CallableStatementMapper</code></a>.
+The driver must support the conversion for output parameters, which can be stricter than for a result set.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="getParameter(int,java.lang.Class)-type-param-T"><code>T</code> - The mapped type</span></dd>
+<dt>Parameters:</dt>
+<dd><code>pos</code> - The out parameter index</dd>
+<dd><code>type</code> - The type to map to</dd>
+<dt>Returns:</dt>
+<dd>The mapped value. Null if the column mapper returns null.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="../mapper/NoSuchMapperException.html" title="class in org.jdbi.v3.core.mapper">NoSuchMapperException</a></code> - If no column mapper is registered for the type</dd>
+<dt>Since:</dt>
+<dd>3.57.0</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getParameter(int,org.jdbi.v3.core.generic.GenericType)">
+<h3>getParameter</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@Nullable
+</span><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">getParameter</span><wbr><span class="parameters">(int&nbsp;pos,
+ <a href="../generic/GenericType.html" title="class in org.jdbi.v3.core.generic">GenericType</a>&lt;T&gt;&nbsp;type)</span></div>
+<div class="block">Maps an out parameter with the <a href="../mapper/ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> for the given type, as a query maps a column.
+The parameter must be registered without a <a href="CallableStatementMapper.html" title="interface in org.jdbi.v3.core.statement"><code>CallableStatementMapper</code></a>.
+The driver must support the conversion for output parameters, which can be stricter than for a result set.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="getParameter(int,org.jdbi.v3.core.generic.GenericType)-type-param-T"><code>T</code> - The mapped type</span></dd>
+<dt>Parameters:</dt>
+<dd><code>pos</code> - The out parameter index</dd>
+<dd><code>type</code> - The type to map to</dd>
+<dt>Returns:</dt>
+<dd>The mapped value. Null if the column mapper returns null.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="../mapper/NoSuchMapperException.html" title="class in org.jdbi.v3.core.mapper">NoSuchMapperException</a></code> - If no column mapper is registered for the type</dd>
+<dt>Since:</dt>
+<dd>3.57.0</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getParameter(int,org.jdbi.v3.core.qualifier.QualifiedType)">
+<h3>getParameter</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@Nullable
+</span><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">getParameter</span><wbr><span class="parameters">(int&nbsp;pos,
+ <a href="../qualifier/QualifiedType.html" title="class in org.jdbi.v3.core.qualifier">QualifiedType</a>&lt;T&gt;&nbsp;type)</span></div>
+<div class="block">Maps an out parameter with the <a href="../mapper/ColumnMapper.html" title="interface in org.jdbi.v3.core.mapper"><code>ColumnMapper</code></a> for the given type, as a query maps a column.
+The parameter must be registered without a <a href="CallableStatementMapper.html" title="interface in org.jdbi.v3.core.statement"><code>CallableStatementMapper</code></a>.
+The driver must support the conversion for output parameters, which can be stricter than for a result set.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="getParameter(int,org.jdbi.v3.core.qualifier.QualifiedType)-type-param-T"><code>T</code> - The mapped type</span></dd>
+<dt>Parameters:</dt>
+<dd><code>pos</code> - The out parameter index</dd>
+<dd><code>type</code> - The type to map to</dd>
+<dt>Returns:</dt>
+<dd>The mapped value. Null if the column mapper returns null.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="../mapper/NoSuchMapperException.html" title="class in org.jdbi.v3.core.mapper">NoSuchMapperException</a></code> - If no column mapper is registered for the type</dd>
+<dt>Since:</dt>
+<dd>3.57.0</dd>
 </dl>
 </div>
 </section>
