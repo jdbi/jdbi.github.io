@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Jdbi 3 Developer Guide</h1>
 <div class="details">
 <span id="revnumber">version 3.56.1-SNAPSHOT,</span>
-<span id="revdate">01/02/2027 08:30 -0800</span>
+<span id="revdate">01/02/2027 08:38 -0800</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -14677,6 +14677,9 @@ All versions of Spring framework that are under OSS support are supported.
 Other versions may work but are not tested and bug reports for older versions will not be addressed.</p>
 </div>
 <div class="paragraph">
+<p>The module brings Spring 7 as a transitive dependency. To use Spring 6, manage the Spring version in your build. In Gradle, <code>platform</code> does not hold the version back, so import the BOM with <code>enforcedPlatform</code> or use the <code>io.spring.dependency-management</code> plugin.</p>
+</div>
+<div class="paragraph">
 <p>The deprecated <code>spring5</code> module supports Spring Framework version 5.x and 6.0. These versions are no longer under OSS support and updates are no longer publicly available.</p>
 </div>
 <div class="admonitionblock note">
@@ -17872,7 +17875,7 @@ The annotation may be used for method return types, or on <a href="./apidocs/org
 <div id="footer">
 <div id="footer-text">
 Version 3.56.1-SNAPSHOT<br>
-Last updated 01/02/2027 08:30 -0800
+Last updated 01/02/2027 08:38 -0800
 </div>
 </div>
 </body>
