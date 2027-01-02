@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Jdbi 3 Developer Guide</h1>
 <div class="details">
 <span id="revnumber">version 3.56.1-SNAPSHOT,</span>
-<span id="revdate">01/01/2027 15:00 -0800</span>
+<span id="revdate">01/01/2027 16:09 -0800</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -13949,30 +13949,9 @@ To map every <code>Id&lt;&#8230;&#8203;&gt;</code> type with one mapper, registe
 <div class="sect3">
 <h4 id="_registering_mappers_for_generic_types"><a class="anchor" href="#_registering_mappers_for_generic_types"></a><a class="link" href="#_registering_mappers_for_generic_types">18.8.2. Registering mappers for generic types</a></h4>
 <div class="paragraph">
-<p>A mapper that is registered for a generic type matches only the type that Jdbi looks up for a constructor parameter, property, or method.
-This applies to a registration with a <a href="./apidocs/org/jdbi/v3/core/generic/GenericType.html" target="_blank" rel="noopener">GenericType</a>, and to a mapper class whose type Jdbi infers, such as <code>registerColumnMapper(ListOfAMapper())</code> or <code>@RegisterColumnMapper(ListOfAMapper::class)</code> for <code>class ListOfAMapper : ColumnMapper&lt;List&lt;A&gt;&gt;</code>.
-For the type argument of an <code>out</code> type parameter, such as the element type <code>A</code> of <code>List&lt;A&gt;</code> or the value type of <code>Map&lt;K, V&gt;</code>, the Kotlin compiler writes different Java types into the class file, depending on where the type is used:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>As the type argument of a supertype, such as the anonymous <code>GenericType</code> subclass or <code>ColumnMapper&lt;List&lt;A&gt;&gt;</code>, the type is always <code>List&lt;? extends A&gt;</code>. With <code>GenericType&lt;List&lt;@JvmSuppressWildcards A&gt;&gt;</code>, the type is <code>List&lt;A&gt;</code>.</p>
-</li>
-<li>
-<p>For a constructor or function parameter, the type is <code>List&lt;A&gt;</code> when <code>A</code> is a final class that is not an enum, and <code>List&lt;? extends A&gt;</code> otherwise.</p>
-</li>
-<li>
-<p>For the type of a property, which Jdbi reads from its getter, or for a function return type, the type is always <code>List&lt;A&gt;</code>.</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>The rules apply to each such type argument, so in <code>List&lt;List&lt;String&gt;&gt;</code> the element type is the interface <code>List&lt;String&gt;</code>.
-An argument of an invariant type parameter, such as the element type of <code>MutableList&lt;A&gt;</code>, never gets a wildcard.</p>
-</div>
-<div class="paragraph">
-<p>Jdbi treats <code>? extends A</code> as <code>A</code> when no type other than <code>A</code> extends <code>A</code>, such as a data class, <code>String</code>, an enum whose constants have no bodies, or an array of such a type or of a primitive type, such as <code>IntArray</code>.
-For such an element type, this registration works for every constructor parameter, property, and SqlObject method that maps a <code>List&lt;A&gt;</code>, such as a method with <code>@SingleValue</code>, with or without <code>@JvmSuppressWildcards</code>:</p>
+<p>The Kotlin compiler writes the type <code>List&lt;A&gt;</code> into the class file as <code>List&lt;A&gt;</code> or as <code>List&lt;? extends A&gt;</code>, depending on where the type is used.
+For a container, Jdbi accepts a mapper that is registered for either form.
+One registration works for every constructor parameter, property, SqlObject method, and <code>mapTo&lt;List&lt;A&gt;&gt;()</code> call that maps a <code>List&lt;A&gt;</code>:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -13981,28 +13960,25 @@ registerColumnMapper(object : GenericType&lt;List&lt;A&gt;&gt;() {}) { rs, col, 
 </div>
 </div>
 <div class="paragraph">
-<p>For any other element type, such as an interface, an abstract, sealed, or open class, or an enum with constant bodies, the matching registration depends on the lookup:</p>
+<p>A container is a type that has a registered <a href="#_collectors">collector</a>, such as a collection, a <code>Map</code>, or an <code>Optional</code>.
+The Guava and Vavr plugins add the container types of these libraries.</p>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p>For a primary constructor parameter, register <code>GenericType&lt;List&lt;A&gt;&gt;</code> without the annotation, or a mapper class.</p>
-</li>
-<li>
-<p>For a <code>var</code> member property, a SqlObject method that maps a <code>List&lt;A&gt;</code>, or <code>mapTo&lt;List&lt;A&gt;&gt;()</code>, register <code>GenericType&lt;List&lt;@JvmSuppressWildcards A&gt;&gt;</code>.</p>
-</li>
-<li>
-<p>If you map the type in both places, register the mapper twice, once with each form.</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>A registration that does not match does not always cause an error.
-Jdbi can use a different mapper instead, such as its built-in mapper for SQL arrays, and return a wrong value.</p>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+A mapper for a container must return an immutable object, or a new one that accepts every <code>A</code>, because the caller owns the result and can modify it.
+</td>
+</tr>
+</table>
 </div>
 <div class="paragraph">
-<p>Jdbi 3.55.0 and earlier match only identical types.
-With those versions, a data class or <code>String</code> element type needs the annotation for every lookup, and an enum element type obeys the rules for other element types.</p>
+<p>For any other generic class with an <code>out</code> type parameter, such as <code>class Page&lt;out T&gt;</code>, register <code>GenericType&lt;Page&lt;@JvmSuppressWildcards A&gt;&gt;</code>.
+Without the annotation, the mapper does not match a property, a SqlObject method, or <code>mapTo&lt;Page&lt;A&gt;&gt;()</code> if <code>A</code> has subtypes, such as an interface or an open class.
+The same applies inside a container: register <code>GenericType&lt;List&lt;Page&lt;@JvmSuppressWildcards A&gt;&gt;&gt;</code>.</p>
 </div>
 <div class="paragraph">
 <p>See <a href="https://youtrack.jetbrains.com/issue/KT-77120/Different-behavior-of-Java-wildcards-when-used-in-parameter-types-vs-arguments-of-supertypes" target="_blank" rel="noopener">this bug report on the Kotlin issue tracker</a> for a detailed explanation, and <a href="https://kotlinlang.org/docs/java-to-kotlin-interop.html#variant-generics" target="_blank" rel="noopener">the Kotlin documentation on calling Kotlin from Java</a> for an explanation how the annotation works.</p>
@@ -17894,7 +17870,7 @@ The annotation may be used for method return types, or on <a href="./apidocs/org
 <div id="footer">
 <div id="footer-text">
 Version 3.56.1-SNAPSHOT<br>
-Last updated 01/01/2027 15:00 -0800
+Last updated 01/01/2027 16:09 -0800
 </div>
 </div>
 </body>
