@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Jdbi 3 Developer Guide</h1>
 <div class="details">
 <span id="revnumber">version 3.56.1-SNAPSHOT,</span>
-<span id="revdate">01/01/2027 16:09 -0800</span>
+<span id="revdate">01/02/2027 08:30 -0800</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -6339,12 +6339,12 @@ Phone numbers have a type (e.g. home, work) and a phone number:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code data-lang="asciidoc">static final String SELECT_ALL = &quot;SELECT contacts.id c_id, name c_name, &quot;
+<pre class="CodeRay highlight"><code data-lang="asciidoc">static final String SELECT_CONTACTS = &quot;SELECT contacts.id c_id, name c_name, &quot;
     + &quot;phones.id p_id, type p_type, phones.phone p_phone &quot;
-    + &quot;FROM contacts LEFT JOIN phones ON contacts.id = phones.contact_id &quot;
-    + &quot;order by c_name, p_type &quot;;
+    + &quot;FROM contacts LEFT JOIN phones ON contacts.id = phones.contact_id &quot;;
 
-static final String SELECT_ONE = SELECT_ALL + &quot;where phones.id = :id&quot;;</code></pre>
+static final String SELECT_ALL = SELECT_CONTACTS + &quot;ORDER BY c_name, p_type&quot;;
+static final String SELECT_ONE = SELECT_CONTACTS + &quot;WHERE contacts.id = :id ORDER BY p_type&quot;;</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -6490,6 +6490,27 @@ When you call <code>rowView.getRow(SomeType.class)</code>, <code>RowView</code> 
 <code>RowView</code> looks up the registered column mapper for <code>MyValueType</code>, and uses it to map the <code>my_value</code> column of the current row to a <code>MyValueType</code> object.</p>
 </div>
 <div class="paragraph">
+<p>Now let&#8217;s do the same thing, but for a single contact:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="java">Optional&lt;Contact&gt; contact = handle.createQuery(SELECT_ONE)
+    .bind(<span class="string"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>, contactId)
+    .registerRowMapper(BeanMapper.factory(Contact.class, <span class="string"><span class="delimiter">&quot;</span><span class="content">c</span><span class="delimiter">&quot;</span></span>))
+    .registerRowMapper(BeanMapper.factory(Phone.class, <span class="string"><span class="delimiter">&quot;</span><span class="content">p</span><span class="delimiter">&quot;</span></span>))
+    .reduceRows((<span class="predefined-type">Map</span>&lt;<span class="predefined-type">Long</span>, Contact&gt; map, RowView rowView) -&gt; {
+        Contact current = map.computeIfAbsent(
+            rowView.getColumn(<span class="string"><span class="delimiter">&quot;</span><span class="content">c_id</span><span class="delimiter">&quot;</span></span>, <span class="predefined-type">Long</span>.class),
+            id -&gt; rowView.getRow(Contact.class));
+
+        <span class="keyword">if</span> (rowView.getColumn(<span class="string"><span class="delimiter">&quot;</span><span class="content">p_id</span><span class="delimiter">&quot;</span></span>, <span class="predefined-type">Long</span>.class) != <span class="predefined-constant">null</span>) {
+            current.addPhone(rowView.getRow(Phone.class));
+        }
+    })
+    .findFirst();</code></pre>
+</div>
+</div>
+<div class="paragraph">
 <p>When a query joins the same table twice, one mapper per type is not enough: both joined objects have the same type, and a lookup by type alone always finds the mapper registered last.
 For this case, register one mapper per column name prefix, and select between them with the <code>getRow()</code> overloads that take a prefix:</p>
 </div>
@@ -6529,25 +6550,6 @@ prefix.</td>
 Only mappers that declare a prefix (<code>BeanMapper</code>, <code>ConstructorMapper</code>, <code>FieldMapper</code>, and <code>KotlinMapper</code>, or any custom mapper that implements
 <a href="./apidocs/org/jdbi/v3/core/mapper/PrefixedRowMapper.html" target="_blank" rel="noopener">PrefixedRowMapper</a>) take part in this lookup.
 If no mapper with the given prefix is registered for the type, <code>getRow()</code> throws an exception rather than fall back to an unprefixed mapper.</p>
-</div>
-<div class="paragraph">
-<p>Now let&#8217;s do the same thing, but for a single contact:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="java">Optional&lt;Contact&gt; contact = handle.createQuery(SELECT_ONE)
-    .bind(<span class="string"><span class="delimiter">&quot;</span><span class="content">id</span><span class="delimiter">&quot;</span></span>, contactId)
-    .registerRowMapper(BeanMapper.factory(Contact.class, <span class="string"><span class="delimiter">&quot;</span><span class="content">c</span><span class="delimiter">&quot;</span></span>))
-    .registerRowMapper(BeanMapper.factory(Phone.class, <span class="string"><span class="delimiter">&quot;</span><span class="content">p</span><span class="delimiter">&quot;</span></span>))
-    .reduceRows(LinkedHashMapRowReducer.&lt;<span class="predefined-type">Long</span>, Contact&gt; of((map, rowView) -&gt; {
-      Contact contact = map.orElseGet(() -&gt; rowView.getRow(Contact.class));
-
-      <span class="keyword">if</span> (rowView.getColumn(<span class="string"><span class="delimiter">&quot;</span><span class="content">p_id</span><span class="delimiter">&quot;</span></span>, <span class="predefined-type">Long</span>.class) != <span class="predefined-constant">null</span>) {
-        contact.addPhone(rowView.getRow(Phone.class));
-      }
-    })
-    .findFirst();</code></pre>
-</div>
 </div>
 </div>
 <div class="sect3">
@@ -17870,7 +17872,7 @@ The annotation may be used for method return types, or on <a href="./apidocs/org
 <div id="footer">
 <div id="footer-text">
 Version 3.56.1-SNAPSHOT<br>
-Last updated 01/01/2027 16:09 -0800
+Last updated 01/02/2027 08:30 -0800
 </div>
 </div>
 </body>
